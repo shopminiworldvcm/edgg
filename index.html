@@ -1,0 +1,3805 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Trắc nghiệm Dẫn luận Ngôn ngữ học (200 câu)</title>
+  <style>
+    :root {
+      --bg: #f4f6fb;
+      --surface: #ffffff;
+      --surface-2: #f8fafc;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --border: #e2e8f0;
+      --primary: #2563eb;
+      --primary-soft: rgba(37, 99, 235, 0.1);
+      --primary-hover: #1d4ed8;
+      --success: #15803d;
+      --success-bg: #dcfce7;
+      --success-border: #22c55e;
+      --error: #b91c1c;
+      --error-bg: #fee2e2;
+      --error-border: #ef4444;
+      --warn: #b45309;
+      --warn-bg: #fef3c7;
+      --warn-border: #f59e0b;
+      --topbar-bg: rgba(255, 255, 255, 0.95);
+      --ok-card-border: #86efac;
+      --bad-card-border: #fca5a5;
+      --shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
+      --radius: 14px;
+      --font: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+
+    html.dark {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-2: #1e293b;
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --border: #293548;
+      --primary: #3b82f6;
+      --primary-soft: rgba(59, 130, 246, 0.16);
+      --primary-hover: #60a5fa;
+      --success: #4ade80;
+      --success-bg: rgba(22, 163, 74, 0.18);
+      --success-border: #22c55e;
+      --error: #f87171;
+      --error-bg: rgba(220, 38, 38, 0.18);
+      --error-border: #ef4444;
+      --warn: #fbbf24;
+      --warn-bg: rgba(217, 119, 6, 0.18);
+      --warn-border: rgba(251, 191, 36, 0.45);
+      --topbar-bg: rgba(17, 24, 39, 0.95);
+      --ok-card-border: rgba(34, 197, 94, 0.5);
+      --bad-card-border: rgba(239, 68, 68, 0.5);
+      --shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      font-size: 16px;
+      padding-bottom: 84px;
+    }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.9em;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      padding: 1px 6px;
+      border-radius: 6px;
+    }
+
+    /* Sticky Top Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--topbar-bg);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand span {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .stat-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    .stat-pill .ok { color: var(--success); }
+    .stat-pill .bad { color: var(--error); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 12px;
+      min-height: 38px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s, transform 0.1s;
+    }
+
+    .btn:hover {
+      background: var(--surface-2);
+      border-color: var(--primary);
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+      border-color: var(--primary-hover);
+    }
+
+    .progress-bar-wrap {
+      height: 4px;
+      background: var(--border);
+      width: 100%;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--primary), #22c55e);
+      transition: width 0.25s ease;
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 16px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    @media (min-width: 960px) {
+      body {
+        padding-bottom: 36px;
+      }
+      .container {
+        grid-template-columns: minmax(0, 1fr) 320px;
+        padding: 22px 20px;
+      }
+    }
+
+    /* Filter & Control Card */
+    .controls-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .search-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .search-input {
+      flex: 1 1 220px;
+      min-height: 42px;
+      padding: 8px 13px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.92rem;
+      outline: none;
+    }
+
+    .search-input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--primary-soft);
+    }
+
+    .chapter-tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      scrollbar-width: thin;
+    }
+
+    .chip {
+      flex: 0 0 auto;
+      padding: 7px 13px;
+      min-height: 36px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+      white-space: nowrap;
+    }
+
+    .chip:hover {
+      border-color: var(--primary);
+      color: var(--text);
+    }
+
+    .chip.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    .mode-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      border-top: 1px solid var(--border);
+      padding-top: 10px;
+      font-size: 0.85rem;
+    }
+
+    .toggle-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .switch-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      cursor: pointer;
+      user-select: none;
+      font-weight: 500;
+    }
+
+    .switch-label input {
+      width: 17px;
+      height: 17px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    /* Question Cards */
+    .questions-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .q-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+      scroll-margin-top: 86px;
+      transition: border-color 0.2s;
+    }
+
+    @media (max-width: 600px) {
+      .q-card {
+        padding: 15px 14px;
+      }
+    }
+
+    .q-card.answered-ok {
+      border-color: var(--ok-card-border);
+    }
+
+    .q-card.answered-bad {
+      border-color: var(--bad-card-border);
+    }
+
+    .q-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .q-badge-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .q-num {
+      font-weight: 700;
+      font-size: 0.85rem;
+      color: var(--primary);
+      background: var(--primary-soft);
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .q-chapter {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .q-status {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .q-status.ok {
+      color: var(--success);
+      background: var(--success-bg);
+    }
+
+    .q-status.bad {
+      color: var(--error);
+      background: var(--error-bg);
+    }
+
+    .q-title {
+      margin: 0 0 14px;
+      font-size: 1rem;
+      font-weight: 600;
+      line-height: 1.55;
+      white-space: pre-line;
+    }
+
+    .options-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .opt-btn {
+      width: 100%;
+      text-align: left;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 12px 14px;
+      min-height: 48px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.95rem;
+      line-height: 1.48;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .opt-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .opt-btn:disabled {
+      cursor: default;
+    }
+
+    .opt-letter {
+      flex: 0 0 28px;
+      height: 28px;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.85rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      margin-top: 1px;
+    }
+
+    .opt-content {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .opt-tag {
+      display: inline-block;
+      margin-top: 6px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+
+    .opt-btn.selected-neutral {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .opt-btn.selected-neutral .opt-letter {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    .opt-btn.is-correct {
+      border-color: var(--success-border);
+      background: var(--success-bg);
+    }
+
+    .opt-btn.is-correct .opt-letter {
+      background: var(--success);
+      border-color: var(--success);
+      color: #fff;
+    }
+
+    .opt-btn.is-correct .opt-tag {
+      background: var(--success);
+      color: #fff;
+    }
+
+    .opt-btn.is-wrong {
+      border-color: var(--error-border);
+      background: var(--error-bg);
+    }
+
+    .opt-btn.is-wrong .opt-letter {
+      background: var(--error);
+      border-color: var(--error);
+      color: #fff;
+    }
+
+    .opt-btn.is-wrong .opt-tag {
+      background: var(--error);
+      color: #fff;
+    }
+
+    /* Explanation Box */
+    .explain-box {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: var(--surface-2);
+      border-left: 4px solid var(--primary);
+      font-size: 0.9rem;
+      line-height: 1.5;
+      animation: fadeIn 0.2s ease;
+    }
+
+    .explain-box.ok {
+      border-left-color: var(--success-border);
+    }
+
+    .explain-box.bad {
+      border-left-color: var(--error-border);
+    }
+
+    .explain-head {
+      font-weight: 700;
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .explain-head .rec {
+      color: var(--success);
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-3px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .q-footer {
+      margin-top: 10px;
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    .btn-ghost-sm {
+      padding: 5px 10px;
+      font-size: 0.78rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--text-muted);
+      cursor: pointer;
+      font-family: inherit;
+      font-weight: 600;
+    }
+
+    .btn-ghost-sm:hover {
+      color: var(--text);
+      border-color: var(--primary);
+    }
+
+    /* Sidebar Navigator (PC Sticky + Mobile Drawer) */
+    .sidebar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    @media (min-width: 960px) {
+      .sidebar {
+        position: sticky;
+        top: 84px;
+        max-height: calc(100vh - 104px);
+        overflow-y: auto;
+      }
+    }
+
+    @media (max-width: 959px) {
+      .sidebar {
+        position: fixed;
+        inset: auto 12px 74px 12px;
+        z-index: 50;
+        max-height: 70vh;
+        overflow-y: auto;
+        display: none;
+      }
+      .sidebar.open {
+        display: block;
+      }
+    }
+
+    .sidebar-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+
+    .sidebar-header h2 {
+      margin: 0;
+      font-size: 0.96rem;
+    }
+
+    .nav-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 4px;
+      margin-bottom: 14px;
+    }
+
+    @media (max-width: 420px) {
+      .nav-grid {
+        grid-template-columns: repeat(5, 1fr);
+      }
+    }
+
+    .nav-item {
+      height: 30px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.74rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .nav-item:hover {
+      border-color: var(--primary);
+    }
+
+    .nav-item.ok {
+      background: var(--success-bg);
+      border-color: var(--success-border);
+      color: var(--success);
+    }
+
+    .nav-item.bad {
+      background: var(--error-bg);
+      border-color: var(--error-border);
+      color: var(--error);
+    }
+
+    .nav-item.picked {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+
+    .legend span {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+      display: inline-block;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+    }
+    .dot.ok { background: var(--success-bg); border-color: var(--success-border); }
+    .dot.bad { background: var(--error-bg); border-color: var(--error-border); }
+
+    .sidebar-actions {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+
+    /* Mobile Bottom Floating Bar */
+    .mobile-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 45;
+      background: var(--topbar-bg);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-top: 1px solid var(--border);
+      padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .mobile-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    @media (min-width: 960px) {
+      .mobile-bar, .mobile-only {
+        display: none !important;
+      }
+    }
+
+    .backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.45);
+      z-index: 48;
+      display: none;
+    }
+    .backdrop.open {
+      display: block;
+    }
+
+    .empty-state {
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+      padding: 36px 20px;
+      text-align: center;
+      color: var(--text-muted);
+    }
+
+    .exam-banner {
+      background: var(--warn-bg);
+      color: var(--warn);
+      border: 1px solid var(--warn-border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <h1>Trắc nghiệm Dẫn luận Ngôn ngữ học</h1>
+        <span id="brandSubtitle">Ôn tập 6 chương • 200 câu hỏi • Chọn là hiện đáp án đề xuất</span>
+      </div>
+      <div class="top-actions">
+        <div class="stat-pill" aria-live="polite">
+          <span>Đã làm: <strong id="statDone">0/200</strong></span>
+          <span>•</span>
+          <span class="ok">Đúng: <strong id="statOk">0</strong></span>
+          <span>•</span>
+          <span class="bad">Sai: <strong id="statBad">0</strong></span>
+        </div>
+        <button class="btn" id="themeBtn" type="button" title="Đổi giao diện Sáng/Tối">🌙 Tối</button>
+      </div>
+    </div>
+    <div class="progress-bar-wrap">
+      <div class="progress-bar-fill" id="progressBar"></div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section>
+      <div class="controls-card">
+        <div class="search-row">
+          <input
+            id="searchInput"
+            class="search-input"
+            type="search"
+            placeholder="Tìm nhanh theo từ khóa (vd: âm vị, võ đoán, đơn lập, Chữ Quốc ngữ...)"
+          />
+          <select id="statusFilter" class="btn" aria-label="Lọc theo trạng thái">
+            <option value="all">Tất cả trạng thái</option>
+            <option value="unanswered">Chưa làm</option>
+            <option value="wrong">Câu làm sai</option>
+            <option value="correct">Câu làm đúng</option>
+          </select>
+        </div>
+
+        <div class="chapter-tabs" id="chapterTabs" role="tablist" aria-label="Lọc theo chương"></div>
+
+        <div class="mode-row">
+          <div class="toggle-group">
+            <label class="switch-label">
+              <input type="checkbox" id="instantMode" checked />
+              <span>Hiện đáp án đề xuất ngay khi chọn</span>
+            </label>
+            <label class="switch-label">
+              <input type="checkbox" id="shuffleOpts" />
+              <span>Trộn thứ tự đáp án A/B/C/D</span>
+            </label>
+          </div>
+          <div class="toggle-group">
+            <button class="btn" id="shuffleQBtn" type="button">🔀 Trộn câu hỏi</button>
+            <button class="btn" id="resetBtn" type="button">↺ Làm lại</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="examBanner" class="exam-banner" style="display:none;">
+        <span id="examBannerText">Chế độ thi thử: Chọn xong bấm "Chấm điểm" để xem tất cả đáp án đề xuất.</span>
+        <button class="btn btn-primary" id="submitExamBtn" type="button">Chấm điểm ngay</button>
+      </div>
+
+      <div class="questions-list" id="questionsList"></div>
+    </section>
+
+    <aside class="sidebar" id="sidebar" aria-label="Bảng câu hỏi">
+      <div class="sidebar-header">
+        <h2>Danh sách câu hỏi</h2>
+        <button class="btn mobile-only" id="closeDrawerBtn" type="button">Đóng</button>
+      </div>
+      <div class="legend">
+        <span><i class="dot"></i> Chưa làm</span>
+        <span><i class="dot ok"></i> Đúng</span>
+        <span><i class="dot bad"></i> Sai</span>
+      </div>
+      <div class="nav-grid" id="navGrid"></div>
+      <div class="sidebar-actions">
+        <button class="btn btn-primary" id="nextUnansweredBtn" type="button">⏭ Tới câu chưa làm</button>
+        <button class="btn" id="showAllAnswersBtn" type="button">👁️ Hiện toàn bộ đáp án đề xuất</button>
+        <button class="btn" id="scrollTopBtn" type="button">⬆ Lên đầu trang</button>
+      </div>
+    </aside>
+  </main>
+
+  <div class="backdrop" id="backdrop"></div>
+
+  <div class="mobile-bar">
+    <div class="stat-pill">
+      <span>Điểm: <strong id="mobileScore">0/200</strong></span>
+    </div>
+    <div class="mobile-actions">
+      <button class="btn" id="mobileNextBtn" type="button" title="Tới câu chưa làm">⏭ Tiếp</button>
+      <button class="btn btn-primary" id="openDrawerBtn" type="button">📋 Bảng câu (200)</button>
+    </div>
+  </div>
+
+  <script>
+    const CHAPTERS = [
+      { id: 0, name: "Tất cả" },
+      { id: 1, name: "Chương 1: Bản chất & Chức năng" },
+      { id: 2, name: "Chương 2: Nguồn gốc & Phát triển" },
+      { id: 3, name: "Chương 3: Hệ thống tín hiệu" },
+      { id: 4, name: "Chương 4: Phân loại ngôn ngữ" },
+      { id: 5, name: "Chương 5: Ngữ âm - Từ vựng - Ngữ pháp" },
+      { id: 6, name: "Chương 6: Chữ viết" }
+    ];
+
+    const QUESTIONS = [
+      // ==================== CHƯƠNG 1 (30 câu: 1 - 30) ====================
+      {
+        id: 1, chapter: 1,
+        q: "Điểm khác biệt cơ bản giữa ngôn ngữ và lời nói là gì?",
+        options: [
+          "Ngôn ngữ là hệ thống ký hiệu trừu tượng, tồn tại chung trong cộng đồng; lời nói là sự vận dụng cụ thể, mang dấu ấn cá nhân trong giao tiếp.",
+          "Ngôn ngữ mang tính cá nhân và biến đổi tùy từng người; lời nói cố định và không phụ thuộc vào người nói.",
+          "Ngôn ngữ chỉ tồn tại dưới dạng chữ viết; lời nói chỉ tồn tại dưới dạng âm thanh.",
+          "Ngôn ngữ và lời nói là hai khái niệm đồng nhất, không có sự phân biệt."
+        ],
+        answer: 0,
+        explain: "Ngôn ngữ là phương tiện giao tiếp chung, có tính xã hội và trừu tượng; lời nói là hoạt động sử dụng ngôn ngữ ở dạng cụ thể, mang tính cá nhân."
+      },
+      {
+        id: 2, chapter: 1,
+        q: "Ai là nhà ngôn ngữ học nổi tiếng đã đặt nền móng cho sự phân biệt cặp khái niệm Ngôn ngữ (langue) và Lời nói (parole)?",
+        options: [
+          "Noam Chomsky.",
+          "Ferdinand de Saussure.",
+          "Wilhelm von Humboldt.",
+          "Leonard Bloomfield."
+        ],
+        answer: 1,
+        explain: "Ferdinand de Saussure (trong Giáo trình ngôn ngữ học đại cương) là người hệ thống hóa sự đối lập giữa langue (ngôn ngữ) và parole (lời nói)."
+      },
+      {
+        id: 3, chapter: 1,
+        q: "Phát biểu nào sau đây đúng khi nói về đặc điểm của lời nói trong sự đối chiếu với ngôn ngữ?",
+        options: [
+          "Lời nói hoàn toàn tách rời các quy tắc của ngôn ngữ cộng đồng.",
+          "Lời nói luôn bất biến, không chịu tác động của ngữ cảnh hay cảm xúc người nói.",
+          "Lời nói mang tính cụ thể, cá nhân, phong phú, là sự hiện thực hóa ngôn ngữ thành các phát ngôn trong hoàn cảnh giao tiếp nhất định.",
+          "Lời nói chỉ gồm các đơn vị âm vị trừu tượng chưa được phát âm."
+        ],
+        answer: 2,
+        explain: "Lời nói là sản phẩm giao tiếp cụ thể của từng cá nhân (có thể mang giọng điệu, phong cách, từ ngữ lựa chọn riêng) dựa trên hệ thống ngôn ngữ chung."
+      },
+      {
+        id: 4, chapter: 1,
+        q: "Cặp đối lập đặc trưng nào sau đây mô tả ĐÚNG quan hệ giữa ngôn ngữ và lời nói?",
+        options: [
+          "Ngôn ngữ: chung – trừu tượng – tiềm tàng; Lời nói: riêng – cụ thể – hiện thực hóa.",
+          "Ngôn ngữ: cụ thể – cá nhân – biến động từng giây; Lời nói: trừu tượng – chung – tĩnh tại.",
+          "Ngôn ngữ: có trước tư duy; Lời nói: chỉ có ở động vật bậc cao.",
+          "Ngôn ngữ: thuộc văn bản viết; Lời nói: chỉ tồn tại trong phòng thí nghiệm."
+        ],
+        answer: 0,
+        explain: "Ngôn ngữ tồn tại dưới dạng mã hệ thống chung, trừu tượng trong ý thức cộng đồng; lời nói là dạng vật chất hóa cụ thể, đa dạng của từng cá nhân."
+      },
+      {
+        id: 5, chapter: 1,
+        q: "Vì sao lời nói luôn mang dấu ấn cá nhân nhưng người nghe vẫn hiểu được nội dung?",
+        options: [
+          "Vì người nghe có khả năng đọc suy nghĩ không cần âm thanh.",
+          "Vì mọi lời nói cá nhân đều được tạo ra trên cơ sở tuân thủ hệ thống quy tắc chung của ngôn ngữ cộng đồng.",
+          "Vì mọi người trong xã hội đều nói cùng một giọng và dùng đúng một vốn từ như nhau.",
+          "Vì lời nói hoàn toàn không sử dụng từ vựng của ngôn ngữ."
+        ],
+        answer: 1,
+        explain: "Cá nhân có thể lựa chọn phong cách, sắc thái riêng khi nói, nhưng phải dùng chung kho đơn vị và quy tắc của ngôn ngữ thì người khác mới giải mã được."
+      },
+      {
+        id: 6, chapter: 1,
+        q: "Vì sao ngôn ngữ không phải là hiện tượng sinh học hay hiện tượng tự nhiên?",
+        options: [
+          "Vì ngôn ngữ có quá trình sinh – trưởng – lão – tử như một cơ thể sống.",
+          "Vì ngôn ngữ được truyền từ thế hệ trước sang thế hệ sau thông qua cơ chế di truyền gen.",
+          "Vì ngôn ngữ không mang tính bẩm sinh di truyền, không vận động theo quy luật tự nhiên mà hình thành do học hỏi và giao tiếp trong xã hội.",
+          "Vì ngôn ngữ hoàn toàn do một cá nhân tự sáng tạo ra mà không cần cộng đồng."
+        ],
+        answer: 2,
+        explain: "Ngôn ngữ là hiện tượng xã hội: trẻ em phải sống và giao tiếp trong cộng đồng người mới biết nói, không di truyền bẩm sinh và không tự sinh diệt như hiện tượng tự nhiên."
+      },
+      {
+        id: 7, chapter: 1,
+        q: "Nếu một trẻ sơ sinh người Việt được đưa sang nuôi dạy hoàn toàn trong môi trường chỉ nói tiếng Anh ngay từ nhỏ thì lớn lên em bé đó sẽ nói được tiếng nào, và điều này chứng minh điều gì?",
+        options: [
+          "Sẽ tự nhiên nói tiếng Việt nhờ yếu tố di truyền nòi giống.",
+          "Sẽ không thể nói bất kỳ ngôn ngữ nào do thiếu gen bản địa.",
+          "Sẽ nói tiếng Anh; chứng minh ngôn ngữ không mang tính di truyền sinh học mà hình thành qua giao tiếp xã hội.",
+          "Sẽ tự động nói song ngữ Việt – Anh dù chưa từng nghe tiếng Việt."
+        ],
+        answer: 2,
+        explain: "Ngôn ngữ không di truyền qua huyết thống như màu da, nhóm máu; con người tiếp thu ngôn ngữ của môi trường xã hội nơi mình sinh sống."
+      },
+      {
+        id: 8, chapter: 1,
+        q: "Điểm khác biệt nào chứng minh ngôn ngữ không vận động theo quy luật tự nhiên (như sinh – trưởng – già – chết của động thực vật)?",
+        options: [
+          "Ngôn ngữ có thể tồn tại ngoài xã hội loài người ở trên các hành tinh không có sự sống.",
+          "Cây cối nảy mầm và tàn lụi theo quy luật sinh học bất chấp xã hội, còn ngôn ngữ chỉ nảy sinh, tồn tại và phát triển gắn liền với đời sống cộng đồng người.",
+          "Mọi ngôn ngữ đều chỉ sống tối đa 100 năm rồi chết.",
+          "Ngôn ngữ biến đổi hoàn toàn theo chu kỳ bốn mùa xuân – hạ – thu – đông."
+        ],
+        answer: 1,
+        explain: "Khi cộng đồng người sử dụng ngôn ngữ không còn nữa thì ngôn ngữ mới ngừng phát triển thành tử ngữ; bản thân nó không có vòng đời sinh học tự nhiên."
+      },
+      {
+        id: 9, chapter: 1,
+        q: "Vì sao ngôn ngữ không phải là hiện tượng cá nhân?",
+        options: [
+          "Vì cá nhân không bao giờ có quyền sử dụng ngôn ngữ theo cách nói riêng.",
+          "Vì ngôn ngữ là tài sản chung của cả cộng đồng xã hội; một cá nhân không thể tự ý xóa bỏ hay thay đổi hoàn toàn quy ước chung của cộng đồng.",
+          "Vì mỗi cá nhân khi sinh ra đều có sẵn một hệ thống từ vựng giống hệt nhau trong gen.",
+          "Vì ngôn ngữ chỉ được dùng trong các cơ quan nhà nước."
+        ],
+        answer: 1,
+        explain: "Nếu một cá nhân tự đặt ra quy ước riêng tách khỏi cộng đồng thì không ai hiểu được; do đó ngôn ngữ tồn tại khách quan như tài sản chung của xã hội."
+      },
+      {
+        id: 10, chapter: 1,
+        q: "Nhận định nào sau đây đúng về bản chất xã hội đặc biệt của ngôn ngữ?",
+        options: [
+          "Ngôn ngữ thuộc kiến trúc thượng tầng nên sẽ sụp đổ khi cơ sở hạ tầng xã hội thay đổi.",
+          "Ngôn ngữ mang tính giai cấp sâu sắc, mỗi giai cấp có một hệ thống ngôn ngữ riêng biệt.",
+          "Ngôn ngữ chỉ phục vụ cho giai cấp thống trị và tầng lớp trí thức.",
+          "Ngôn ngữ không thuộc kiến trúc thượng tầng, phục vụ chung cho mọi giai cấp và tầng lớp; ngôn ngữ không mang tính giai cấp nhưng là công cụ để đấu tranh giai cấp."
+        ],
+        answer: 3,
+        explain: "Ngôn ngữ là tài sản chung của toàn xã hội, không thuộc kiến trúc thượng tầng, không có tính giai cấp nhưng được các giai cấp sử dụng làm công cụ đấu tranh."
+      },
+      {
+        id: 11, chapter: 1,
+        q: "Điểm khác biệt quan trọng giữa ngôn ngữ và các hiện tượng thuộc kiến trúc thượng tầng (như pháp luật, thiết chế chính trị) là gì?",
+        options: [
+          "Ngôn ngữ thay đổi toàn bộ ngay lập tức mỗi khi thay đổi chế độ xã hội.",
+          "Ngôn ngữ chỉ tồn tại trong xã hội có giai cấp.",
+          "Ngôn ngữ không phải sản phẩm của một cơ sở hạ tầng cụ thể nào, không bị phá hủy khi cơ sở hạ tầng cũ thay đổi mà phục vụ liên tục nhiều thời đại xã hội.",
+          "Ngôn ngữ do nhà nước ban hành bằng văn bản pháp quy."
+        ],
+        answer: 2,
+        explain: "Kiến trúc thượng tầng biến đổi hoặc sụp đổ khi cơ sở hạ tầng thay đổi, còn ngôn ngữ phục vụ mọi chế độ xã hội nối tiếp nhau và không bị tiêu hủy theo cách mạng xã hội."
+      },
+      {
+        id: 12, chapter: 1,
+        q: "So sánh giữa ngôn ngữ và công cụ sản xuất (máy móc, nông cụ), phát biểu nào sau đây CHÍNH XÁC?",
+        options: [
+          "Cả hai đều mang tính giai cấp đối kháng.",
+          "Giống ở chỗ đều không mang tính giai cấp và phục vụ mọi chế độ xã hội; khác ở chỗ công cụ sản xuất tạo ra của cải vật chất, còn ngôn ngữ phục vụ giao tiếp và tư duy.",
+          "Cả hai đều nằm trong kiến trúc thượng tầng của xã hội.",
+          "Ngôn ngữ chỉ xuất hiện sau khi con người phát minh ra máy hơi nước."
+        ],
+        answer: 1,
+        explain: "Ngôn ngữ là hiện tượng xã hội đặc biệt: giống công cụ sản xuất ở tính không giai cấp và phục vụ liên tục nhiều chế độ, nhưng khác ở chức năng giao tiếp – tư duy tinh thần."
+      },
+      {
+        id: 13, chapter: 1,
+        q: "Mối quan hệ giữa ngôn ngữ và đấu tranh giai cấp được hiểu chính xác như thế nào?",
+        options: [
+          "Mỗi giai cấp đều có một hệ thống ngữ âm và ngữ pháp riêng không thể hiểu nhau.",
+          "Ngôn ngữ không mang tính giai cấp, nhưng các giai cấp dùng ngôn ngữ làm công cụ để truyền bá tư tưởng, bảo vệ lợi ích và đấu tranh giai cấp.",
+          "Ngôn ngữ chỉ là công cụ của giai cấp bị trị, giai cấp thống trị không sử dụng.",
+          "Khi xã hội còn giai cấp thì ngôn ngữ không thể thực hiện chức năng giao tiếp."
+        ],
+        answer: 1,
+        explain: "Mọi giai cấp đều dùng chung một ngôn ngữ dân tộc, nhưng cách lựa chọn từ ngữ, khẩu hiệu, sắc thái biểu đạt lại phục vụ cho lập trường đấu tranh giai cấp khác nhau."
+      },
+      {
+        id: 14, chapter: 1,
+        q: "Vì sao ngôn ngữ được xem là phương tiện giao tiếp quan trọng nhất của con người?",
+        options: [
+          "Vì ngôn ngữ chỉ truyền đạt được những thông tin cụ thể trước mắt.",
+          "Vì ngôn ngữ là công cụ giao tiếp xã hội vạn năng, linh hoạt và toàn diện nhất, vượt trội hơn hẳn cử chỉ, ánh sáng hay các ký hiệu thông thường.",
+          "Vì ngôn ngữ không cần bất kỳ quy ước chung nào của cộng đồng.",
+          "Vì ngôn ngữ chỉ được dùng trong các văn bản hành chính và khoa học."
+        ],
+        answer: 1,
+        explain: "Ngôn ngữ diễn đạt được cả quá khứ, hiện tại, tương lai và mọi tư tưởng trừu tượng, vượt trội hoàn toàn so với các phương tiện giao tiếp phụ trợ khác."
+      },
+      {
+        id: 15, chapter: 1,
+        q: "So với ngôn ngữ, hạn chế của các phương tiện giao tiếp khác như cử chỉ, đèn giao thông, biển báo hay kèn trống là gì?",
+        options: [
+          "Các phương tiện này truyền đạt được tư tưởng triết học phức tạp hơn ngôn ngữ.",
+          "Các phương tiện này có phạm vi biểu đạt hẹp, chỉ truyền tải một số thông tin hạn chế hoặc gắn chặt với tình huống cụ thể.",
+          "Các phương tiện này hoàn toàn không cần quy ước xã hội.",
+          "Các phương tiện này ra đời trước và thay thế hoàn toàn nhu cầu dùng lời nói."
+        ],
+        answer: 1,
+        explain: "Đèn tín hiệu, cử chỉ hay ký hiệu chuyên biệt chỉ truyền đạt những thông báo đơn giản, hạn chế về không gian hoặc lĩnh vực; không vạn năng như ngôn ngữ."
+      },
+      {
+        id: 16, chapter: 1,
+        q: "Nhờ đâu ta có thể dùng ngôn ngữ để giải thích ý nghĩa của đèn giao thông, biển báo hay ký hiệu âm nhạc, nhưng không thể làm ngược lại một cách đầy đủ?",
+        options: [
+          "Vì ngôn ngữ có tính vạn năng, có khả năng bao quát và giải thích các hệ thống tín hiệu khác.",
+          "Vì đèn giao thông không thuộc lĩnh vực văn hóa xã hội.",
+          "Vì âm nhạc có tính võ đoán cao hơn ngôn ngữ.",
+          "Vì ký hiệu giao thông chỉ hoạt động vào ban đêm."
+        ],
+        answer: 0,
+        explain: "Là công cụ giao tiếp toàn diện nhất, ngôn ngữ đóng vai trò hệ thống phiên dịch chung cho mọi hệ thống tín hiệu khác của con người."
+      },
+      {
+        id: 17, chapter: 1,
+        q: "Nhận định nào phản ánh đúng nhất mối quan hệ giữa ngôn ngữ và tư duy?",
+        options: [
+          "Ngôn ngữ và tư duy đồng nhất hoàn toàn với nhau về mọi phương diện.",
+          "Ngôn ngữ và tư duy tách rời nhau, không tác động qua lại.",
+          "Ngôn ngữ và tư duy gắn bó chặt chẽ, thống nhất nhưng không đồng nhất; tư duy mang tính nhân loại chung còn ngôn ngữ mang tính dân tộc cụ thể.",
+          "Tư duy mang tính dân tộc cụ thể còn ngôn ngữ mang tính nhân loại chung."
+        ],
+        answer: 2,
+        explain: "Ngôn ngữ và tư duy thống nhất nhưng không đồng nhất: quy luật tư duy (khái niệm, phán đoán, suy lý) mang tính nhân loại chung, còn ngôn ngữ mang tính dân tộc cụ thể."
+      },
+      {
+        id: 18, chapter: 1,
+        q: "Trong chức năng làm công cụ của tư duy, ngôn ngữ thực hiện vai trò nào sau đây?",
+        options: [
+          "Giúp con người hình thành, lưu giữ và biểu hiện các khái niệm, phán đoán, suy lý; đồng thời tư duy vẫn có thể diễn ra khi chưa kịp biểu hiện thành lời nói cụ thể.",
+          "Tư duy chỉ có thể bắt đầu sau khi con người đã phát âm thành tiếng hoàn chỉnh.",
+          "Ngôn ngữ thay thế hoàn toàn bộ não trong việc thực hiện các thao tác suy luận.",
+          "Chỉ những khái niệm trừu tượng mới liên quan đến ngôn ngữ, còn phán đoán và suy lý thì không."
+        ],
+        answer: 0,
+        explain: "Ngôn ngữ giúp vật chất hóa, lưu giữ và biểu đạt khái niệm, phán đoán, suy lý; tuy nhiên tư duy vẫn có thể vận hành thầm lặng khi chưa kịp phát thành lời."
+      },
+      {
+        id: 19, chapter: 1,
+        q: "Ba hình thức cơ bản của tư duy lôgic mà ngôn ngữ trực tiếp tham gia hình thành, lưu giữ và biểu đạt là:",
+        options: [
+          "Âm vị, hình vị và câu.",
+          "Khái niệm, phán đoán và suy lý.",
+          "Cảm giác, tri giác và phản xạ.",
+          "Chữ viết, giọng nói và cử chỉ."
+        ],
+        answer: 1,
+        explain: "Trong lôgic học và dẫn luận ngôn ngữ học, ngôn ngữ là vỏ vật chất giúp hình thành và biểu hiện khái niệm, phán đoán và suy lý."
+      },
+      {
+        id: 20, chapter: 1,
+        q: "Dẫn chứng nào dưới đây cho thấy tư duy và ngôn ngữ KHÔNG đồng nhất với nhau?",
+        options: [
+          "Cùng một khái niệm tư duy nhưng được biểu thị bằng các từ khác nhau ở các dân tộc khác nhau (VD: cây – tree – arbre), và đôi khi người nói đã có ý nghĩ nhưng chưa tìm ra từ ngữ biểu đạt.",
+          "Mỗi ý nghĩ của con người chỉ có thể tồn tại nếu được viết ra trên giấy.",
+          "Mọi ngôn ngữ trên thế giới đều có cùng một hệ thống từ vựng và ngữ pháp giống hệt nhau.",
+          "Con người không bao giờ hiểu được ý tưởng của người nói ngoại ngữ khác."
+        ],
+        answer: 0,
+        explain: "Sự khác biệt giữa tính nhân loại chung của tư duy với tính dân tộc cụ thể của ngôn ngữ và tình huống \"có ý nhưng chưa tìm được lời\" chứng minh hai hiện tượng này không đồng nhất."
+      },
+      {
+        id: 21, chapter: 1,
+        q: "Chiều tác động qua lại giữa tư duy và ngôn ngữ thể hiện như thế nào?",
+        options: [
+          "Tư duy phát triển thúc đẩy ngôn ngữ phong phú thêm; ngược lại ngôn ngữ chuẩn xác, logic giúp tư duy mạch lạc và sâu sắc hơn.",
+          "Ngôn ngữ phát triển làm tư duy suy thoái dần.",
+          "Chỉ có ngôn ngữ tác động một chiều lên tư duy, tư duy không ảnh hưởng gì tới ngôn ngữ.",
+          "Cả hai phát triển song song nhưng hoàn toàn độc lập, không liên quan nhau."
+        ],
+        answer: 0,
+        explain: "Ngôn ngữ là hiện thực trực tiếp của tư tưởng: tư duy tiến bộ đòi hỏi ngôn ngữ đổi mới, và sự tinh luyện của ngôn ngữ nâng cao năng lực tư duy."
+      },
+      {
+        id: 22, chapter: 1,
+        q: "Nhờ chức năng giao tiếp và tư duy của ngôn ngữ, cộng đồng loài người có thể thực hiện được điều gì mà loài vật không làm được?",
+        options: [
+          "Phản ứng theo bản năng trước nguồn thức ăn trực tiếp.",
+          "Tích lũy, hệ thống hóa và truyền thụ tri thức, kinh nghiệm lịch sử qua nhiều thế hệ.",
+          "Phát ra tiếng kêu báo nguy khi gặp kẻ thù.",
+          "Di cư theo mùa dựa vào bản năng sinh học."
+        ],
+        answer: 1,
+        explain: "Nhờ ngôn ngữ (đặc biệt khi kết hợp chữ viết), thế hệ sau kế thừa toàn bộ tri thức tích lũy của nhân loại thay vì phải bắt đầu lại từ con số không."
+      },
+      {
+        id: 23, chapter: 1,
+        q: "Trường hợp nào sau đây thể hiện hiện tượng siêu ngôn ngữ?",
+        options: [
+          "Dùng đèn giao thông để điều phối xe cộ trên đường.",
+          "Dùng chính ngôn ngữ để giải thích, định nghĩa, phân tích hoặc nói về ngôn ngữ (như giải nghĩa từ, phân tích câu).",
+          "Dùng cử chỉ vẫy tay để chào tạm biệt từ xa.",
+          "Sử dụng một ngoại ngữ để giao tiếp khi đi du lịch."
+        ],
+        answer: 1,
+        explain: "Hiện tượng siêu ngôn ngữ xảy ra khi ngôn ngữ được dùng làm công cụ để mô tả, giải thích hoặc kiểm chứng chính ngôn ngữ."
+      },
+      {
+        id: 24, chapter: 1,
+        q: "Câu nào dưới đây minh họa trực tiếp chức năng siêu ngôn ngữ?",
+        options: [
+          "\"Hôm nay trời mát mẻ quá!\"",
+          "\"Bạn làm ơn đóng giúp mình cánh cửa sổ nhé.\"",
+          "\"Trong tiếng Việt, từ 'nhân ái' là một từ ghép Hán Việt mang nghĩa lòng thương người.\"",
+          "\"Ngày mai lớp mình sẽ thi môn Dẫn luận ngôn ngữ học.\""
+        ],
+        answer: 2,
+        explain: "Câu C dùng tiếng Việt để phân tích cấu tạo từ loại, nguồn gốc và giải thích nghĩa của chính từ tiếng Việt ('nhân ái'), tức là nói về ngôn ngữ."
+      },
+      {
+        id: 25, chapter: 1,
+        q: "Ngoài câu giải nghĩa trong từ điển, hoạt động nào sau đây cũng sử dụng chức năng siêu ngôn ngữ?",
+        options: [
+          "Người nói hỏi lại: \"Ý bạn vừa nói từ 'bảo tồn' nghĩa là gì?\" hoặc giáo viên sửa lỗi ngữ pháp cho học sinh.",
+          "Hai người bạn bàn nhau địa điểm ăn trưa.",
+          "Bản tin dự báo thời tiết thông báo ngày mai trời có mưa rào.",
+          "Cảnh sát giao thông thổi còi yêu cầu dừng xe."
+        ],
+        answer: 0,
+        explain: "Hỏi lại nghĩa của từ, kiểm tra chính tả, sửa lỗi câu hay giảng dạy ngữ pháp đều là việc dùng ngôn ngữ để nói về chính ngôn ngữ."
+      },
+      {
+        id: 26, chapter: 1,
+        q: "Trật tự sắp xếp các đơn vị cấu trúc trong hệ thống ngôn ngữ từ nhỏ đến lớn là:",
+        options: [
+          "Hình vị → Âm vị → Từ → Câu.",
+          "Âm vị → Từ → Hình vị → Câu.",
+          "Âm vị → Hình vị → Từ → Câu.",
+          "Âm vị → Hình vị → Câu → Từ."
+        ],
+        answer: 2,
+        explain: "Trật tự các đơn vị từ nhỏ đến lớn trong hệ thống cấu trúc ngôn ngữ: Âm vị → Hình vị → Từ → Câu."
+      },
+      {
+        id: 27, chapter: 1,
+        q: "Trong hệ thống đơn vị ngôn ngữ, sự khác biệt giữa âm vị và hình vị là gì?",
+        options: [
+          "Âm vị là đơn vị ngữ âm nhỏ nhất; hình vị là đơn vị cấu tạo từ / có nghĩa nhỏ nhất.",
+          "Âm vị là đơn vị có nghĩa nhỏ nhất; hình vị là đơn vị ngữ âm nhỏ nhất.",
+          "Âm vị luôn đứng độc lập làm thành câu; hình vị không tham gia cấu tạo từ.",
+          "Âm vị và hình vị là hai tên gọi của cùng một đơn vị ngôn ngữ."
+        ],
+        answer: 0,
+        explain: "Âm vị là đơn vị ngữ âm nhỏ nhất có chức năng khu biệt vỏ âm thanh; hình vị là đơn vị nhỏ nhất có nghĩa dùng để cấu tạo từ."
+      },
+      {
+        id: 28, chapter: 1,
+        q: "Trong từ tiếng Việt \"học sinh\", từng yếu tố \"học\" và \"sinh\" khi xét với tư cách đơn vị nhỏ nhất có nghĩa trực tiếp cấu tạo nên từ thuộc cấp độ nào?",
+        options: [
+          "Âm vị.",
+          "Hình vị.",
+          "Câu.",
+          "Thanh điệu."
+        ],
+        answer: 1,
+        explain: "\"học\" và \"sinh\" là hai đơn vị nhỏ nhất có nghĩa kết hợp tạo nên từ phức \"học sinh\", nên chúng là hai hình vị."
+      },
+      {
+        id: 29, chapter: 1,
+        q: "Nếu xét theo chức năng chính trong hệ thống ngôn ngữ, cặp đơn vị nào sau đây tương ứng với: (1) Đơn vị nhỏ nhất dùng để ĐỊNH DANH / gọi tên sự vật; (2) Đơn vị nhỏ nhất dùng để THÔNG BÁO / giao tiếp?",
+        options: [
+          "(1) Âm vị; (2) Hình vị.",
+          "(1) Từ; (2) Câu.",
+          "(1) Hình vị; (2) Từ.",
+          "(1) Câu; (2) Âm vị."
+        ],
+        answer: 1,
+        explain: "Từ là đơn vị định danh nhỏ nhất và hoạt động cú pháp độc lập; Câu là đơn vị giao tiếp/thông báo nhỏ nhất diễn đạt một ý trọn vẹn."
+      },
+      {
+        id: 30, chapter: 1,
+        q: "Vì sao âm vị được xem là đơn vị một mặt (chỉ có mặt hình thức ngữ âm), còn hình vị và từ là đơn vị hai mặt?",
+        options: [
+          "Vì âm vị tự thân không có nghĩa từ vựng hay ngữ pháp, chỉ dùng để phân biệt vỏ âm thanh; còn hình vị và từ vừa có vỏ âm thanh vừa mang ý nghĩa.",
+          "Vì âm vị chỉ tồn tại trên chữ viết chứ không phát âm được.",
+          "Vì hình vị và từ không bao giờ có vỏ âm thanh.",
+          "Vì âm vị luôn lớn hơn hình vị."
+        ],
+        answer: 0,
+        explain: "Các âm vị như /b/, /a/ đứng riêng không có nghĩa; chỉ từ bậc hình vị trở lên mới gắn liền vỏ âm thanh với nội dung ý nghĩa."
+      },
+
+      // ==================== CHƯƠNG 2 (30 câu: 31 - 60) ====================
+      {
+        id: 31, chapter: 2,
+        q: "Nhóm các giả thuyết như thuyết tượng thanh, thuyết cảm thán, thuyết tiếng kêu trong lao động, thuyết khế ước xã hội và thuyết ngôn ngữ cử chỉ được đề xuất nhằm giải quyết vấn đề gì?",
+        options: [
+          "Phân loại chữ viết hiện đại.",
+          "Giải thích nguồn gốc nảy sinh ngôn ngữ của loài người.",
+          "Miêu tả hệ thống nguyên âm tiếng Việt.",
+          "Xây dựng phương pháp so sánh – lịch sử."
+        ],
+        answer: 1,
+        explain: "Đây là 5 giả thuyết tiêu biểu trước chủ nghĩa Mác nhằm tìm lời giải cho nguồn gốc ra đời của ngôn ngữ."
+      },
+      {
+        id: 32, chapter: 2,
+        q: "Nội dung cơ bản của thuyết tượng thanh về nguồn gốc ngôn ngữ là gì?",
+        options: [
+          "Ngôn ngữ ra đời do con người mô phỏng, bắt chước các âm thanh tự nhiên xung quanh (tiếng gió, tiếng nước, tiếng kêu của động vật...).",
+          "Ngôn ngữ ra đời từ sự bàn bạc và ký kết thỏa thuận giữa các bộ lạc.",
+          "Ngôn ngữ ra đời từ các động tác múa tay chân trước khi có tiếng nói.",
+          "Ngôn ngữ ra đời do tiếng hô hào theo nhịp điệu trong lao động nặng nhọc."
+        ],
+        answer: 0,
+        explain: "Thuyết tượng thanh (xuất hiện từ thời cổ đại và phát triển thế kỷ XVII–XIX) cho rằng từ ngữ ban đầu bắt nguồn từ việc bắt chước âm thanh tự nhiên."
+      },
+      {
+        id: 33, chapter: 2,
+        q: "Hiện tượng tiếng gà gáy được ghi thành \"ò ó o\" (tiếng Việt), \"cock-a-doodle-doo\" (tiếng Anh), \"cocorico\" (tiếng Pháp) cho thấy điểm hạn chế nào của thuyết tượng thanh?",
+        options: [
+          "Con người không có khả năng nghe được âm thanh tự nhiên.",
+          "Ngay cả từ mô phỏng âm thanh cũng chịu sự chi phối của quy ước âm vị từng cộng đồng chứ không phải bản sao tự nhiên thuần túy; và vốn từ tượng thanh chiếm tỷ lệ rất nhỏ.",
+          "Tiếng Pháp và tiếng Anh không có từ tượng thanh.",
+          "Tất cả từ vựng của mọi ngôn ngữ đều bắt nguồn từ tiếng gà gáy."
+        ],
+        answer: 1,
+        explain: "Cùng một âm thanh tự nhiên nhưng mỗi ngôn ngữ mô phỏng theo khuôn âm vị quy ước riêng của dân tộc mình, cho thấy tính xã hội vượt lên trên sự bắt chước cơ học."
+      },
+      {
+        id: 34, chapter: 2,
+        q: "Thuyết cảm thán giải thích sự ra đời của ngôn ngữ như thế nào?",
+        options: [
+          "Do con người bắt chước chính xác tiếng hót của các loài chim.",
+          "Do những tiếng kêu bản năng bật ra khi con người có cảm xúc mạnh (vui mừng, đau đớn, sợ hãi, ngạc nhiên...) dần chuyển thành từ ngữ.",
+          "Do con người thỏa thuận quy ước đặt tên cho các đồ vật lao động.",
+          "Do bộ não tự sinh ra ngôn ngữ mà không cần trải nghiệm cảm xúc hay giao tiếp."
+        ],
+        answer: 1,
+        explain: "Thuyết cảm thán (J.-J. Rousseau, W. Humboldt, H. Steinthal...) cho rằng ngôn ngữ bắt nguồn từ những tiếng thốt cảm xúc tự nhiên của con người nguyên thủy."
+      },
+      {
+        id: 35, chapter: 2,
+        q: "Vì sao tiếng kêu cảm thán bản năng (như kêu la khi đau đớn hay sợ hãi) chưa thể đồng nhất với ngôn ngữ loài người?",
+        options: [
+          "Vì cảm xúc của con người không bao giờ thể hiện qua âm thanh.",
+          "Vì tiếng kêu cảm thán mang tính phản xạ sinh lý cá thể (loài vật cũng có), không có cấu tạo phân tiết và không phục vụ tư duy khái niệm hay giao tiếp xã hội có quy ước.",
+          "Vì chỉ trẻ em mới phát ra tiếng cảm thán.",
+          "Vì các thán từ như 'ôi, á, chao ôi' không xuất hiện trong văn học."
+        ],
+        answer: 1,
+        explain: "Thuyết cảm thán bỏ qua chức năng tư duy – biểu đạt khái niệm và cấu trúc quy ước xã hội, đồng nhất phản xạ sinh vật với tín hiệu ngôn ngữ."
+      },
+      {
+        id: 36, chapter: 2,
+        q: "Điểm hạn chế lớn nhất của thuyết tượng thanh và thuyết cảm thán khi giải thích nguồn gốc ngôn ngữ là gì?",
+        options: [
+          "Cả hai thuyết đều cho rằng con người đã ký kết một hợp đồng quy ước ngôn ngữ.",
+          "Cả hai thuyết chỉ giải thích được một số lượng từ rất hạn chế (từ mô phỏng âm thanh tự nhiên hoặc tiếng kêu cảm xúc), không lý giải được đại bộ phận vốn từ trừu tượng và ngữ pháp.",
+          "Cả hai thuyết đều đồng nhất ngôn ngữ với cử chỉ tay chân.",
+          "Cả hai thuyết đều phủ nhận vai trò của âm thanh trong giao tiếp."
+        ],
+        answer: 1,
+        explain: "Thuyết tượng thanh chỉ giải thích được lớp từ mô phỏng tiếng động; thuyết cảm thán chỉ giải thích tiếng kêu xúc động tự nhiên, đều bỏ qua tính xã hội và vốn từ trừu tượng."
+      },
+      {
+        id: 37, chapter: 2,
+        q: "Nội dung cơ bản của thuyết tiếng kêu trong lao động (đại diện tiêu biểu L. Noiré, K. Bücher) là gì?",
+        options: [
+          "Ngôn ngữ hình thành từ những tiếng kêu bật ra theo nhịp điệu khi con người phối hợp lao động tập thể (kéo gỗ, khuân vác, đẽo đá...).",
+          "Ngôn ngữ hình thành từ những bài hát dân gian sau khi thu hoạch mùa màng.",
+          "Ngôn ngữ là món quà siêu nhiên ban tặng cho loài người.",
+          "Ngôn ngữ chỉ có ở các nhà lãnh đạo bộ lạc khi phân công công việc."
+        ],
+        answer: 0,
+        explain: "Thuyết tiếng kêu trong lao động gắn sự nảy sinh ngôn ngữ với những âm thanh phản xạ có tính nhịp điệu khi nhiều người cùng thực hiện động tác lao động."
+      },
+      {
+        id: 38, chapter: 2,
+        q: "Dù gắn ngôn ngữ với hoạt động lao động, thuyết tiếng kêu trong lao động (L. Noiré, K. Bücher) vẫn mắc phải hạn chế cơ bản nào?",
+        options: [
+          "Phủ nhận sự tồn tại của động tác lao động tập thể.",
+          "Chỉ nhìn thấy phản xạ sinh lý giải phóng sức lực theo nhịp điệu mà chưa nhận ra ngôn ngữ nảy sinh từ nhu cầu giao tiếp có ý thức và tư duy trừu tượng trong lao động.",
+          "Khẳng định ngôn ngữ hình thành trước khi con người biết lao động.",
+          "Cho rằng ngôn ngữ bắt nguồn từ chữ viết tượng hình."
+        ],
+        answer: 1,
+        explain: "Tiếng hò dô theo nhịp chỉ giúp điều hòa hơi thở/cơ bắp; nó không giải thích được vì sao từ đó hình thành hệ thống từ vựng và ngữ pháp phức tạp."
+      },
+      {
+        id: 39, chapter: 2,
+        q: "Thuyết khế ước xã hội (đại diện tiêu biểu T. Hobbes, J.-J. Rousseau) giải thích nguồn gốc ngôn ngữ theo hướng nào?",
+        options: [
+          "Ngôn ngữ phát sinh tự nhiên từ tiếng rên rỉ khi đau đớn.",
+          "Ngôn ngữ là kết quả của sự thỏa thuận, bàn bạc có ý thức giữa các thành viên xã hội để quy ước tên gọi cho sự vật.",
+          "Ngôn ngữ bắt nguồn từ điệu bộ khuôn mặt và ánh mắt.",
+          "Ngôn ngữ sinh ra đồng thời với sự xuất hiện của chữ viết Latinh."
+        ],
+        answer: 1,
+        explain: "Thuyết khế ước xã hội thế kỷ XVIII xem ngôn ngữ như một thỏa ước xã hội do con người chủ động đặt ra."
+      },
+      {
+        id: 40, chapter: 2,
+        q: "Hạn chế cơ bản (nghịch lý logic) của thuyết khế ước xã hội về nguồn gốc ngôn ngữ là gì?",
+        options: [
+          "Thuyết này cho rằng ngôn ngữ bắt nguồn từ tiếng hô hào nhịp điệu trong lao động tập thể.",
+          "Thuyết này không giải thích được sự tồn tại của từ tượng thanh.",
+          "Muốn con người có thể bàn bạc, thỏa thuận đặt tên cho sự vật thì trước đó họ phải đã có ngôn ngữ để giao tiếp với nhau rồi.",
+          "Thuyết này cho rằng trẻ sơ sinh sinh ra đã biết nói theo bản năng di truyền."
+        ],
+        answer: 2,
+        explain: "Thuyết khế ước xã hội rơi vào vòng luẩn quẩn: muốn ký kết thỏa thuận quy ước ngôn ngữ thì con người đã phải dùng ngôn ngữ từ trước."
+      },
+      {
+        id: 41, chapter: 2,
+        q: "Theo thuyết ngôn ngữ cử chỉ, con người nguyên thủy ban đầu giao tiếp bằng gì trước khi có lời nói âm thanh?",
+        options: [
+          "Bằng chữ viết khắc trên vỏ cây.",
+          "Bằng động tác tay chân, tư thế cơ thể và nét mặt.",
+          "Bằng tiếng sáo và trống đồng.",
+          "Bằng hệ thống từ vựng trừu tượng hoàn chỉnh."
+        ],
+        answer: 1,
+        explain: "Thuyết ngôn ngữ cử chỉ cho rằng trước khi có ngôn ngữ thành tiếng, con người giao tiếp chủ yếu bằng cử chỉ, điệu bộ cơ thể."
+      },
+      {
+        id: 42, chapter: 2,
+        q: "Nhận định nào sau đây đúng về hạn chế của thuyết tiếng kêu trong lao động và thuyết ngôn ngữ cử chỉ (tiêu biểu như W. Wundt)?",
+        options: [
+          "Thuyết tiếng kêu trong lao động không giải thích được nguồn gốc của hệ thống từ vựng – ngữ pháp phong phú ngoài các tiếng hô nhịp điệu; còn thuyết ngôn ngữ cử chỉ gặp hạn chế vì cử chỉ bị cản trở bởi bóng tối, vật cản và vướng tay khi lao động.",
+          "Thuyết tiếng kêu trong lao động khẳng định ngôn ngữ ra đời từ sự thỏa thuận chính trị; thuyết ngôn ngữ cử chỉ cho rằng chữ viết có trước lời nói.",
+          "Cả hai thuyết đều giải thích trọn vẹn quá trình chuyển hóa từ tín hiệu tự nhiên thành tư duy trừu tượng.",
+          "Thuyết ngôn ngữ cử chỉ chứng minh được rằng con người không cần âm thanh vẫn có thể phát triển chữ ghi âm tố."
+        ],
+        answer: 0,
+        explain: "Thuyết tiếng kêu trong lao động mới giải thích được tiếng hô nhịp điệu; thuyết cử chỉ không giải thích được vì sao con người bỏ cử chỉ để phát triển hệ thống âm thanh phức tạp trong điều kiện tay bận lao động hoặc thiếu ánh sáng."
+      },
+      {
+        id: 43, chapter: 2,
+        q: "Ưu thế tự nhiên nào khiến ngôn ngữ âm thanh trở thành hình thức giao tiếp chính của loài người thay vì cử chỉ tay chân?",
+        options: [
+          "Âm thanh không bị giới hạn bởi bóng tối, vật cản khuất tầm nhìn, giải phóng đôi tay để lao động và lan truyền theo mọi hướng.",
+          "Âm thanh hoàn toàn không tiêu tốn năng lượng phát âm.",
+          "Âm thanh lưu giữ được hàng nghìn năm ngoài không khí mà không cần chữ viết.",
+          "Cử chỉ tay chân chỉ xuất hiện sau thế kỷ XX."
+        ],
+        answer: 0,
+        explain: "Khi tay bận cầm công cụ hoặc trong đêm tối/rừng rậm, cử chỉ mất tác dụng, còn tiếng nói vẫn truyền thông tin hiệu quả."
+      },
+      {
+        id: 44, chapter: 2,
+        q: "Theo quan điểm của ngôn ngữ học Mác – Lênin, ngôn ngữ ra đời khi nào?",
+        options: [
+          "Khi con người bắt chước thành công tiếng kêu của mọi loài động vật.",
+          "Khi con người xuất hiện nhu cầu giao tiếp trong quá trình lao động và tổ chức đời sống cộng đồng.",
+          "Khi xã hội xuất hiện nhà nước và pháp luật thành văn.",
+          "Khi con người phát minh ra hệ thống chữ cái ghi âm."
+        ],
+        answer: 1,
+        explain: "Ngôn ngữ ra đời do nhu cầu bức thiết phải giao tiếp, trao đổi thông tin và phối hợp hành động trong quá trình lao động tập thể."
+      },
+      {
+        id: 45, chapter: 2,
+        q: "Hoàn chỉnh câu nói nổi tiếng của Ph. Ăng-ghen (F. Engels) về nguồn gốc ngôn ngữ: \"Lao động không những là điều kiện biến vượn thành người mà còn là điều kiện...\"",
+        options: [
+          "\"...tạo ra hệ thống chữ viết tượng hình.\"",
+          "\"...làm phân hóa ngôn ngữ theo giai cấp.\"",
+          "\"...làm nảy sinh ngôn ngữ.\"",
+          "\"...thúc đẩy tư duy tách rời khỏi ngôn ngữ.\""
+        ],
+        answer: 2,
+        explain: "Luận điểm kinh điển của Ph. Ăng-ghen: \"Lao động không những là điều kiện biến vượn thành người mà còn là điều kiện làm nảy sinh ngôn ngữ.\""
+      },
+      {
+        id: 46, chapter: 2,
+        q: "Theo phân tích của Ph. Ăng-ghen, tiền đề sinh học quan trọng nào tạo điều kiện cho loài vượn người hình thành cơ quan phát âm và tiếng nói phân tiết?",
+        options: [
+          "Việc đi thẳng bằng hai chân giải phóng đôi tay để chế tác công cụ lao động, giúp hộp sọ – bộ não và bộ máy phát âm (thanh quản, khoang miệng) phát triển.",
+          "Việc sống đơn độc tách rời bầy đàn trong rừng sâu.",
+          "Việc phát minh ra giấy và bút để ghi chép âm thanh.",
+          "Việc dừng hoàn toàn mọi hoạt động lao động tập thể."
+        ],
+        answer: 0,
+        explain: "Lao động và dáng đi thẳng thúc đẩy biến đổi cấu trúc giải phẫu của bộ não và bộ máy phát âm, tạo cơ sở vật chất để con người phát âm các âm thanh phân tiết."
+      },
+      {
+        id: 47, chapter: 2,
+        q: "Trong quan điểm Mác – Lênin, sự ra đời của ngôn ngữ diễn ra đồng thời và gắn bó mật thiết với sự hình thành yếu tố nào?",
+        options: [
+          "Sự hình thành con người xã hội và tư duy trừu tượng.",
+          "Sự phát minh ra máy in và chữ cái Latinh.",
+          "Sự xuất hiện của các quốc gia tư bản công nghiệp.",
+          "Sự xóa bỏ hoàn toàn mọi phương ngữ địa phương."
+        ],
+        answer: 0,
+        explain: "Lao động → hình thành xã hội loài người, phát triển bộ não/tư duy và làm nảy sinh ngôn ngữ trong một quá trình lịch sử thống nhất."
+      },
+      {
+        id: 48, chapter: 2,
+        q: "Quy luật phát triển chung của ngôn ngữ được xác định là:",
+        options: [
+          "Phát triển đột biến, phá bỏ toàn bộ hệ thống cũ để thay bằng hệ thống mới sau mỗi cuộc cách mạng xã hội.",
+          "Các bộ phận biến đổi với tốc độ đồng đều như nhau, trong đó ngữ âm thay đổi nhanh nhất.",
+          "Phát triển từ từ, liên tục, có tính kế thừa và không đồng đều giữa các bộ phận (từ vựng thay đổi nhanh nhất, ngữ pháp và ngữ âm thay đổi chậm hơn).",
+          "Chỉ có ngữ pháp thay đổi liên tục, còn từ vựng hoàn toàn bất biến qua các thời kỳ."
+        ],
+        answer: 2,
+        explain: "Ngôn ngữ phát triển tuần tự, kế thừa yếu tố cũ, không phá vỡ đột biến và có sự biến đổi không đồng đều (từ vựng nhạy cảm nhất nên đổi nhanh nhất)."
+      },
+      {
+        id: 49, chapter: 2,
+        q: "Vì sao trong quá trình phát triển của ngôn ngữ, từ vựng luôn là bộ phận biến đổi nhanh nhất?",
+        options: [
+          "Vì từ vựng phản ánh trực tiếp sự xuất hiện hoặc mất đi của sự vật, hiện tượng, khái niệm mới trong đời sống xã hội, khoa học và sản xuất.",
+          "Vì từ vựng là bộ phận không có quy luật, ai muốn xóa lúc nào cũng được.",
+          "Vì ngữ âm và ngữ pháp không bao giờ biến đổi trong lịch sử.",
+          "Vì chữ viết quyết định việc thay mới toàn bộ từ vựng mỗi năm."
+        ],
+        answer: 0,
+        explain: "Khi xã hội có công cụ, ngành nghề, công nghệ hay tư tưởng mới, từ vựng lập tức bổ sung từ mới hoặc chuyển nghĩa; trong khi cấu trúc ngữ âm và ngữ pháp ổn định rất lâu dài."
+      },
+      {
+        id: 50, chapter: 2,
+        q: "Ví dụ nào sau đây minh họa rõ tính biến đổi KHÔNG ĐỒNG ĐỀU giữa các bộ phận của ngôn ngữ?",
+        options: [
+          "Chỉ trong vài thập kỷ gần đây tiếng Việt xuất hiện hàng loạt từ mới như 'trí tuệ nhân tạo', 'mạng xã hội', trong khi hệ thống thanh điệu và quy tắc trật tự Chủ – Vị vẫn giữ ổn định.",
+          "Mỗi năm người Việt đều thay đổi toàn bộ 6 thanh điệu và 29 chữ cái.",
+          "Ngữ pháp tiếng Việt thay đổi mỗi tuần theo thời tiết.",
+          "Từ vựng tiếng Việt hiện nay giống hệt 100% tiếng Việt thế kỷ X không thêm từ nào."
+        ],
+        answer: 0,
+        explain: "Sự bùng nổ từ mới đi cùng độ ổn định cao của ngữ âm và ngữ pháp là minh chứng rõ nhất cho tính không đồng đều."
+      },
+      {
+        id: 51, chapter: 2,
+        q: "Vì sao ngữ pháp biến đổi chậm hơn rất nhiều so với từ vựng?",
+        options: [
+          "Vì ngữ pháp không có vai trò gì trong câu.",
+          "Vì ngữ pháp là hệ thống quy tắc khái quát, trừu tượng làm khung sườn tổ chức lời nói; nếu thay đổi nhanh sẽ phá vỡ sự thông hiểu giữa các thế hệ.",
+          "Vì ngữ pháp chỉ tồn tại trong sách từ điển cổ.",
+          "Vì từ vựng không tham gia vào hoạt động giao tiếp."
+        ],
+        answer: 1,
+        explain: "Ngữ pháp là kết cấu cơ bản bền vững nhất của ngôn ngữ, bảo đảm tính liên tục giao tiếp qua nhiều thế hệ."
+      },
+      {
+        id: 52, chapter: 2,
+        q: "Tính kế thừa trong quy luật phát triển của ngôn ngữ có nghĩa là gì?",
+        options: [
+          "Ngôn ngữ thế hệ sau sao chép y nguyên 100% ngôn ngữ thế hệ trước mà không thêm bớt bất kỳ yếu tố nào.",
+          "Ngôn ngữ phát triển trên cơ sở giữ lại các yếu tố cơ bản của ngôn ngữ cũ và cải biến, bổ sung dần các yếu tố mới chứ không xóa bỏ hoàn toàn để tạo ngôn ngữ mới.",
+          "Các yếu tố ngôn ngữ cũ bị tiêu diệt hoàn toàn sau mỗi thế kỷ.",
+          "Ngôn ngữ chỉ kế thừa từ vựng vay mượn của nước ngoài."
+        ],
+        answer: 1,
+        explain: "Ngôn ngữ không phát triển theo kiểu nhảy vọt phủ định sạch trơn; sự biến đổi diễn ra từ từ trên nền tảng kế thừa hệ thống vốn có."
+      },
+      {
+        id: 53, chapter: 2,
+        q: "Trình tự các giai đoạn phát triển của ngôn ngữ gắn với tiến trình lịch sử cộng đồng người là:",
+        options: [
+          "Ngôn ngữ khu vực → Ngôn ngữ thị tộc, bộ lạc → Ngôn ngữ dân tộc → Ngôn ngữ văn hóa → Ngôn ngữ cộng đồng tương lai.",
+          "Ngôn ngữ thị tộc, bộ lạc → Ngôn ngữ khu vực → Ngôn ngữ dân tộc → Ngôn ngữ văn hóa → Ngôn ngữ cộng đồng tương lai.",
+          "Ngôn ngữ dân tộc → Ngôn ngữ thị tộc, bộ lạc → Ngôn ngữ khu vực → Ngôn ngữ văn hóa → Ngôn ngữ cộng đồng tương lai.",
+          "Ngôn ngữ thị tộc, bộ lạc → Ngôn ngữ văn hóa → Ngôn ngữ khu vực → Ngôn ngữ dân tộc → Ngôn ngữ cộng đồng tương lai."
+        ],
+        answer: 1,
+        explain: "Trình tự phát triển lịch sử: Ngôn ngữ thị tộc, bộ lạc → Ngôn ngữ khu vực → Ngôn ngữ dân tộc → Ngôn ngữ văn hóa → Ngôn ngữ cộng đồng tương lai."
+      },
+      {
+        id: 54, chapter: 2,
+        q: "Đặc điểm nổi bật của ngôn ngữ thị tộc, bộ lạc là gì?",
+        options: [
+          "Phạm vi sử dụng hẹp trong từng thị tộc, bộ lạc nhỏ; vốn từ gắn liền với sinh hoạt nguyên thủy; dễ phân tách thành nhiều nhánh khác nhau khi cộng đồng phân tán.",
+          "Là ngôn ngữ văn học chuẩn mực đã có hệ thống chính tả thống nhất toàn quốc.",
+          "Là ngôn ngữ giao tiếp chung của nhiều quốc gia trên thế giới.",
+          "Chỉ tồn tại dưới dạng văn bản viết hành chính."
+        ],
+        answer: 0,
+        explain: "Ở giai đoạn công xã nguyên thủy, mỗi thị tộc/bộ lạc có quy mô nhỏ và lối sống khép kín tương đối nên ngôn ngữ dễ bị chia cắt thành các phương ngôn bộ lạc."
+      },
+      {
+        id: 55, chapter: 2,
+        q: "Ngôn ngữ khu vực và ngôn ngữ dân tộc hình thành gắn với bước chuyển nào của xã hội?",
+        options: [
+          "Sự thu hẹp giao lưu văn hóa và quay trở về sống biệt lập trong hang động.",
+          "Quá trình các bộ lạc liên minh, giao lưu mở rộng trên một địa bàn chung (hình thành ngôn ngữ khu vực) và tiến tới thống nhất quốc gia – dân tộc (hình thành ngôn ngữ dân tộc chung).",
+          "Sự xóa bỏ toàn bộ ngôn ngữ nói để chỉ dùng ký hiệu giao thông.",
+          "Sự ra đời của mạng internet toàn cầu."
+        ],
+        answer: 1,
+        explain: "Khi các bộ lạc mở rộng giao lưu, hợp nhất trên địa bàn rộng hơn thì xuất hiện ngôn ngữ khu vực; đến khi dân tộc thống nhất hình thành thì ngôn ngữ dân tộc ra đời."
+      },
+      {
+        id: 56, chapter: 2,
+        q: "Phân biệt đúng giữa 'ngôn ngữ dân tộc' và 'ngôn ngữ văn hóa':",
+        options: [
+          "Ngôn ngữ dân tộc bao gồm toàn bộ các biến thể của dân tộc (cả ngôn ngữ văn hóa chuẩn mực lẫn phương ngữ, khẩu ngữ); còn ngôn ngữ văn hóa là biến thể chuẩn mực, tinh luyện đại diện cho toàn dân tộc.",
+          "Ngôn ngữ dân tộc chỉ dùng trong văn chương; ngôn ngữ văn hóa chỉ là tiếng lóng địa phương.",
+          "Ngôn ngữ văn hóa có trước ngôn ngữ thị tộc và bộ lạc.",
+          "Hai khái niệm này đối lập hoàn toàn, không có yếu tố chung nào."
+        ],
+        answer: 0,
+        explain: "Ngôn ngữ văn hóa là hình thức phát triển cao, được chuẩn hóa của ngôn ngữ dân tộc."
+      },
+      {
+        id: 57, chapter: 2,
+        q: "Đặc điểm của ngôn ngữ văn hóa trong các giai đoạn phát triển ngôn ngữ là gì?",
+        options: [
+          "Là dạng ngôn ngữ thô sơ, chỉ dùng trong phạm vi một thị tộc nhỏ.",
+          "Là ngôn ngữ giao tiếp chung thống nhất cho toàn thể nhân loại trong tương lai.",
+          "Là dạng ngôn ngữ chuẩn mực, được chọn lọc và trau chuốt của ngôn ngữ dân tộc, sử dụng trong văn học, khoa học, giáo dục và hành chính.",
+          "Là ngôn ngữ chỉ tồn tại bằng cử chỉ, không có chữ viết."
+        ],
+        answer: 2,
+        explain: "Ngôn ngữ văn hóa là biến thể chuẩn mực, tinh luyện của ngôn ngữ dân tộc (thể hiện qua văn chương, giáo dục, hành chính, báo chí, khoa học)."
+      },
+      {
+        id: 58, chapter: 2,
+        q: "Xu thế phát triển hướng tới 'ngôn ngữ cộng đồng tương lai' được hiểu hợp lý nhất theo quan điểm ngôn ngữ học là gì?",
+        options: [
+          "Toàn nhân loại sẽ xóa bỏ sạch tiếng mẹ đẻ chỉ sau một đêm để dùng một ngôn ngữ nhân tạo.",
+          "Quá trình giao lưu quốc tế ngày càng sâu rộng thúc đẩy nhu cầu ngôn ngữ giao tiếp chung rộng lớn, diễn ra lâu dài và hòa nhập tự nhiên chứ không cưỡng ép xóa bỏ ngôn ngữ dân tộc.",
+          "Mỗi gia đình sẽ tự đặt ra một ngôn ngữ riêng tách rời cộng đồng.",
+          "Các ngôn ngữ sẽ quay trở lại trạng thái ngôn ngữ thị tộc, bộ lạc."
+        ],
+        answer: 1,
+        explain: "Sự xích lại gần nhau của các nền văn hóa – kinh tế toàn cầu làm nảy sinh các ngôn ngữ giao tiếp liên quốc gia và xu thế hội tụ lâu dài trong tương lai."
+      },
+      {
+        id: 59, chapter: 2,
+        q: "Hai hình thức tồn tại cơ bản của ngôn ngữ là gì?",
+        options: [
+          "Âm thanh (ngôn ngữ nói) và chữ viết (ngôn ngữ viết).",
+          "Cử chỉ và đèn tín hiệu.",
+          "Ngôn ngữ cá nhân và ngôn ngữ sinh học.",
+          "Từ vựng và ký hiệu toán học."
+        ],
+        answer: 0,
+        explain: "Ngôn ngữ tồn tại dưới 2 hình thức: âm thanh (ngôn ngữ nói – ra đời trước, giữ vai trò cơ sở) và chữ viết (ngôn ngữ viết – ra đời sau)."
+      },
+      {
+        id: 60, chapter: 2,
+        q: "Nhận định nào sau đây SAI khi nói về hai hình thức tồn tại của ngôn ngữ (âm thanh và chữ viết)?",
+        options: [
+          "Hình thức âm thanh (lời nói) ra đời trước và là cơ sở cho sự hình thành chữ viết.",
+          "Mọi dân tộc đều có ngôn ngữ âm thanh, nhưng không phải mọi ngôn ngữ trên thế giới đều có chữ viết riêng.",
+          "Chữ viết là hình thức có trước, quyết định sự hình thành lời nói âm thanh của loài người.",
+          "Chữ viết giúp cố định và lưu truyền ngôn ngữ âm thanh qua không gian và thời gian."
+        ],
+        answer: 2,
+        explain: "Lời nói âm thanh luôn có trước chữ viết hàng vạn năm; chữ viết chỉ là phương tiện thứ sinh ghi lại ngôn ngữ nói."
+      },
+
+      // ==================== CHƯƠNG 3 (30 câu: 61 - 90) ====================
+      {
+        id: 61, chapter: 3,
+        q: "Điều kiện cần và đủ để một yếu tố vật chất được coi là tín hiệu ngôn ngữ là gì?",
+        options: [
+          "Phải có hình dạng đẹp và do tự nhiên sinh ra ngẫu nhiên.",
+          "Phải là thực thể vật chất cảm nhận được bằng giác quan (âm thanh/chữ viết), đại diện biểu thị một ý nghĩa nào đó và được cộng đồng quy ước sử dụng.",
+          "Phải tồn tại độc lập không cần mang bất kỳ ý nghĩa nào.",
+          "Chỉ cần một người hiểu mà không cần cộng đồng thừa nhận."
+        ],
+        answer: 1,
+        explain: "Tín hiệu nói chung và tín hiệu ngôn ngữ nói riêng phải có tính vật chất (tri giác được), tính đại diện (chỉ cái khác ngoài nó) và tính quy ước xã hội."
+      },
+      {
+        id: 62, chapter: 3,
+        q: "Trong hệ thống tín hiệu ngôn ngữ, tính vật chất của cái biểu hiện tồn tại dưới dạng nào?",
+        options: [
+          "Ý nghĩ thầm kín chưa bao giờ được biểu lộ.",
+          "Sóng âm thanh truyền qua môi trường khi nói và các nét chữ/ký hiệu đồ họa khi viết.",
+          "Cảm xúc vui buồn thuần túy trong tâm lý.",
+          "Các phản xạ sinh học không có chủ đích."
+        ],
+        answer: 1,
+        explain: "Âm thanh (tác động thính giác) và chữ viết (tác động thị giác) là hai dạng thức vật chất giúp con người tri nhận được tín hiệu ngôn ngữ."
+      },
+      {
+        id: 63, chapter: 3,
+        q: "Điểm khác biệt cơ bản giữa tín hiệu và dấu hiệu là gì?",
+        options: [
+          "Dấu hiệu luôn có chủ đích giao tiếp của con người; tín hiệu là hiện tượng tự nhiên.",
+          "Dấu hiệu mang tính tự nhiên, có mối liên hệ nhân – quả khách quan (như mây đen báo hiệu mưa); tín hiệu mang tính nhân tạo, quy ước xã hội dùng để giao tiếp và thông báo.",
+          "Tín hiệu chỉ có một mặt hình thức; dấu hiệu có hai mặt võ đoán.",
+          "Không thể tri nhận tín hiệu bằng giác quan như dấu hiệu."
+        ],
+        answer: 1,
+        explain: "Dấu hiệu phản ánh quan hệ tự nhiên nhân–quả (khói – lửa); còn tín hiệu là yếu tố vật chất được con người quy ước để biểu thị một nội dung giao tiếp."
+      },
+      {
+        id: 64, chapter: 3,
+        q: "Trường hợp nào sau đây là DẤU HIỆU chứ KHÔNG phải tín hiệu quy ước?",
+        options: [
+          "Đèn tín hiệu chuyển sang màu đỏ ở ngã tư.",
+          "Tiếng trống báo hiệu giờ vào lớp ở trường học.",
+          "Triệu chứng sốt cao, nổi mẩn đỏ ở người bệnh hoặc đám mây đen báo trời sắp mưa.",
+          "Từ \"mưa\" được phát âm hoặc viết ra trên trang giấy."
+        ],
+        answer: 2,
+        explain: "Sốt cao hay mây đen liên hệ với bệnh tật/trời mưa theo quy luật tự nhiên nhân–quả khách quan, không phải quy ước giao tiếp nhân tạo."
+      },
+      {
+        id: 65, chapter: 3,
+        q: "Trường hợp nào sau đây là TÍN HIỆU mang tính quy ước xã hội?",
+        options: [
+          "Khói bốc lên từ một đám cháy rừng.",
+          "Vết chân thú in lại trên nền đất ẩm.",
+          "Tiếng còi tàu hỏa báo hiệu sắp khởi hành hoặc từ \"cây\" trong tiếng Việt.",
+          "Cây cối rụng lá vào mùa thu."
+        ],
+        answer: 2,
+        explain: "Tiếng còi báo hiệu và từ ngữ ngôn ngữ là các thực thể vật chất được xã hội quy ước dùng để thông báo, giao tiếp."
+      },
+      {
+        id: 66, chapter: 3,
+        q: "So với các tín hiệu nhân tạo đơn giản (như đèn giao thông, biển báo đường bộ), tín hiệu ngôn ngữ có điểm vượt trội nào?",
+        options: [
+          "Số lượng rất ít (chỉ khoảng 3–5 đơn vị) và luôn đơn trị 1–1.",
+          "Số lượng lớn, có khả năng kết hợp theo nhiều tầng bậc để tạo vô số thông điệp mới, có tính đa trị cao và dùng để nói về chính mình (siêu ngôn ngữ).",
+          "Không cần bất kỳ quy ước nào giữa người phát và người nhận.",
+          "Chỉ dùng được trong lĩnh vực giao thông vận tải."
+        ],
+        answer: 1,
+        explain: "Ngôn ngữ là hệ thống tín hiệu đặc biệt phức tạp, mở và vạn năng, khác hẳn các tín hiệu quy ước hẹp chỉ có vài ký hiệu đơn trị."
+      },
+      {
+        id: 67, chapter: 3,
+        q: "Tính hai mặt của tín hiệu ngôn ngữ bao gồm:",
+        options: [
+          "Mặt âm thanh và mặt chữ viết.",
+          "Mặt cá nhân và mặt xã hội.",
+          "Mặt biểu hiện (vỏ âm thanh/chữ viết) và mặt được biểu hiện (ý nghĩa).",
+          "Mặt đồng đại và mặt lịch đại."
+        ],
+        answer: 2,
+        explain: "Mỗi tín hiệu ngôn ngữ là sự thống nhất hai mặt: cái biểu hiện (hình thức vật chất âm thanh/chữ viết) và cái được biểu hiện (nội dung ý nghĩa)."
+      },
+      {
+        id: 68, chapter: 3,
+        q: "F. de Saussure ví tín hiệu ngôn ngữ như một tờ giấy có hai mặt (không thể cắt mặt trước mà không cắt luôn mặt sau) nhằm minh họa cho đặc trưng nào?",
+        options: [
+          "Tính hình tuyến.",
+          "Tính hai mặt gắn bó chặt chẽ, không thể tách rời giữa cái biểu hiện và cái được biểu hiện.",
+          "Tính đa trị của từ đồng âm.",
+          "Tính lịch đại của hệ thống ngôn ngữ."
+        ],
+        answer: 1,
+        explain: "Cái biểu hiện (âm thanh) và cái được biểu hiện (ý nghĩa) hợp thành một chỉnh thể thống nhất: nếu tách rời âm thanh khỏi nghĩa thì chỉ còn âm thanh vật lý thuần túy, không còn là tín hiệu ngôn ngữ."
+      },
+      {
+        id: 69, chapter: 3,
+        q: "Tính võ đoán của tín hiệu ngôn ngữ thể hiện ở chỗ:",
+        options: [
+          "Cá nhân có thể tùy tiện gán bất kỳ nghĩa mới nào cho từ trong khi giao tiếp.",
+          "Mối quan hệ giữa vỏ âm thanh và ý nghĩa của từ gốc không có tính tất yếu tự nhiên mà do cộng đồng quy ước.",
+          "Mọi từ trong ngôn ngữ đều có vỏ âm thanh mô phỏng bản chất vật lý của sự vật.",
+          "Một vỏ âm thanh chỉ gắn cố định với duy nhất một nghĩa."
+        ],
+        answer: 1,
+        explain: "Không có lý do tự nhiên bắt buộc phải gọi sự vật đó bằng âm thanh đó (chính vì thế các dân tộc có các từ khác nhau để chỉ cùng một khái niệm), nhưng một khi đã quy ước thì cả cộng đồng phải tuân theo."
+      },
+      {
+        id: 70, chapter: 3,
+        q: "Cùng một sự vật ngoài thực tế nhưng tiếng Việt gọi là \"mặt trời\", tiếng Anh là \"sun\", tiếng Pháp là \"soleil\", tiếng Nhật là \"taiyō\". Hiện tượng này chứng minh đặc trưng nào của tín hiệu ngôn ngữ?",
+        options: [
+          "Tính võ đoán giữa vỏ âm thanh và ý nghĩa.",
+          "Tính hình tuyến của chuỗi lời nói.",
+          "Tính cấp bậc giữa âm vị và câu.",
+          "Tính tự nhiên của dấu hiệu."
+        ],
+        answer: 0,
+        explain: "Nếu âm thanh gắn tất yếu với bản chất sự vật thì mọi dân tộc đều phải gọi bằng một tên giống nhau; sự khác biệt tên gọi chứng tỏ tính võ đoán."
+      },
+      {
+        id: 71, chapter: 3,
+        q: "Tại sao nói tín hiệu ngôn ngữ tuy mang tính võ đoán ở nguồn gốc quy ước nhưng lại có tính bắt buộc đối với mỗi cá nhân?",
+        options: [
+          "Vì cá nhân tự đặt tên riêng cho từng đồ vật nhưng giấu kín một mình.",
+          "Vì một khi cộng đồng đã quy ước gắn vỏ âm thanh với ý nghĩa đó thì cá nhân bắt buộc phải tuân theo mới giao tiếp được với xã hội.",
+          "Vì nhà nước bắt giam nếu nói sai một từ địa phương.",
+          "Vì vỏ âm thanh luôn thay đổi theo cảm hứng của từng người."
+        ],
+        answer: 1,
+        explain: "Tính võ đoán không đồng nghĩa với \"tùy tiện cá nhân\": tín hiệu được bảo toàn nhờ tập quán và quy ước tập thể."
+      },
+      {
+        id: 72, chapter: 3,
+        q: "Trong hệ thống ngôn ngữ, hiện tượng nào sau đây được coi là có tính võ đoán tương đối (có lý do giải thích phần nào ở mức độ kết hợp)?",
+        options: [
+          "Các từ gốc đơn tiết như \"cá\", \"nhà\", \"đất\".",
+          "Các từ tượng thanh (meo meo, tích tắc) và các từ ghép/từ phái sinh như \"xe đạp\", \"mười lăm\".",
+          "Tất cả các từ chỉ bộ phận cơ thể người như \"tay\", \"chân\", \"mắt\".",
+          "Các đại từ nhân xưng như \"tôi\", \"bạn\"."
+        ],
+        answer: 1,
+        explain: "Dù yếu tố gốc là võ đoán, các từ ghép (xe + đạp) hay từ tượng thanh có mức độ giải thích được lý do gọi tên nhất định (tính võ đoán tương đối)."
+      },
+      {
+        id: 73, chapter: 3,
+        q: "Tính hình tuyến (tuyến tính) của tín hiệu ngôn ngữ có nghĩa là:",
+        options: [
+          "Các yếu tố ngôn ngữ phát triển và sắp xếp theo trật tự trước – sau nối tiếp nhau trong chuỗi lời nói trên trục thời gian.",
+          "Ý nghĩa của một từ luôn phát triển theo một đường thẳng không bao giờ phân nhánh.",
+          "Chỉ có thể viết chữ theo hàng ngang, không thể viết theo hàng dọc.",
+          "Các âm vị trong một từ luôn phát ra cùng một lúc tại một thời điểm duy nhất."
+        ],
+        answer: 0,
+        explain: "Các tín hiệu ngôn ngữ không thể phát ra chồng chéo cùng một thời điểm mà phải lần lượt nối tiếp nhau theo chiều thời gian (trước – sau)."
+      },
+      {
+        id: 74, chapter: 3,
+        q: "Người nói không thể phát âm đồng thời hai từ \"bố\" và \"mẹ\" vào đúng một khoảnh khắc mà bắt buộc phải nói hết từ này rồi mới tới từ kia. Điều này phản ánh trực tiếp đặc trưng nào?",
+        options: [
+          "Tính đa trị.",
+          "Tính hình tuyến (tuyến tính).",
+          "Tính độc lập tương đối.",
+          "Tính đồng đại."
+        ],
+        answer: 1,
+        explain: "Do bị ràng buộc bởi trục thời gian một chiều, các tín hiệu âm thanh ngôn ngữ chỉ có thể xuất hiện kế tiếp nhau lần lượt."
+      },
+      {
+        id: 75, chapter: 3,
+        q: "Hệ quả ngữ pháp nào sau đây bắt nguồn trực tiếp từ tính hình tuyến của tín hiệu ngôn ngữ?",
+        options: [
+          "Trật tự sắp xếp trước – sau của các đơn vị trong chuỗi phát ngôn mang giá trị phân biệt nghĩa (VD: \"yêu em\" ≠ \"em yêu\"; \"bố con\" ≠ \"con bố\").",
+          "Mọi từ trong ngôn ngữ đều có nhiều nghĩa khác nhau.",
+          "Chữ viết của các dân tộc đều không có sự thay đổi theo thời gian.",
+          "Con người có thể phát âm hai câu hoàn chỉnh khác nhau vào đúng một tích tắc."
+        ],
+        answer: 0,
+        explain: "Vì các đơn vị buộc phải dàn trải thành tuyến trước – sau trên trục thời gian nên vị trí trước/sau giữa các yếu tố trở thành phương tiện khu biệt cấu trúc và ý nghĩa."
+      },
+      {
+        id: 76, chapter: 3,
+        q: "Hiện tượng một vỏ âm thanh biểu thị nhiều ý nghĩa (từ đa nghĩa, từ đồng âm) và một ý nghĩa có thể biểu thị bằng nhiều vỏ âm thanh khác nhau (từ đồng nghĩa) thể hiện đặc trưng nào của tín hiệu ngôn ngữ?",
+        options: [
+          "Tính hình tuyến.",
+          "Tính đơn trị.",
+          "Tính độc lập tuyệt đối.",
+          "Tính đa trị."
+        ],
+        answer: 3,
+        explain: "Khác với tín hiệu giao thông thường đơn trị (1-1), tín hiệu ngôn ngữ có tính đa trị: một cái biểu hiện có thể ứng với nhiều cái được biểu hiện và ngược lại."
+      },
+      {
+        id: 77, chapter: 3,
+        q: "Trong tiếng Việt, từ \"đá\" vừa có nghĩa chỉ khoáng vật rắn (hòn đá), vừa chỉ hoạt động dùng chân (đá bóng), vừa chỉ nước đông lạnh (nước đá). Hiện tượng này minh họa đặc trưng nào?",
+        options: [
+          "Tính hình tuyến.",
+          "Tính đa trị.",
+          "Tính đơn trị.",
+          "Tính cấp bậc."
+        ],
+        answer: 1,
+        explain: "Một vỏ âm thanh /đa sắc/ gắn với nhiều nội dung ý nghĩa khác nhau thể hiện tính đa trị (quan hệ bất đối xứng giữa cái biểu hiện và cái được biểu hiện)."
+      },
+      {
+        id: 78, chapter: 3,
+        q: "Cặp ví dụ \"đường (giao thông)\" – \"đường (có vị ngọt)\" và cặp \"mẹ – má – u – bầm\" lần lượt minh họa hai chiều nào của tính đa trị trong tín hiệu ngôn ngữ?",
+        options: [
+          "Một cái biểu hiện ứng với nhiều cái được biểu hiện (đồng âm) và một cái được biểu hiện ứng với nhiều cái biểu hiện (đồng nghĩa).",
+          "Tính hình tuyến và tính cấp bậc.",
+          "Nghiên cứu đồng đại và nghiên cứu lịch đại.",
+          "Quan hệ tuyến tính và quan hệ tôn ti."
+        ],
+        answer: 0,
+        explain: "Đồng âm/đa nghĩa: 1 hình thức → nhiều nội dung; Đồng nghĩa: 1 nội dung → nhiều hình thức biểu đạt."
+      },
+      {
+        id: 79, chapter: 3,
+        q: "Việc nghiên cứu hệ thống ngôn ngữ ở một thời điểm cắt ngang (trạng thái tĩnh tại của hệ thống) và nghiên cứu sự biến đổi của nó theo tiến trình thời gian lần lượt là hai hướng nghiên cứu nào?",
+        options: [
+          "Lịch đại và đồng đại.",
+          "Đồng đại và lịch đại.",
+          "Loại hình và nguồn gốc.",
+          "Ngữ đoạn và hệ hình."
+        ],
+        answer: 1,
+        explain: "Nghiên cứu lát cắt tại một thời điểm là đồng đại; nghiên cứu quá trình vận động biến đổi qua thời gian là lịch đại."
+      },
+      {
+        id: 80, chapter: 3,
+        q: "Đề tài nghiên cứu nào sau đây thuộc hướng tiếp cận LỊCH ĐẠI?",
+        options: [
+          "Mô tả hệ thống phụ âm đầu của tiếng Việt hiện nay.",
+          "Khảo sát cách dùng các tiểu từ tình thái cuối câu trong khẩu ngữ Hà Nội hiện đại.",
+          "Nghiên cứu sự biến đổi của hệ thống thanh điệu và phụ âm đầu tiếng Việt từ thế kỷ XII đến thế kỷ XX.",
+          "Phân tích cấu tạo cụm danh từ trong sách giáo khoa Tiếng Việt hiện hành."
+        ],
+        answer: 2,
+        explain: "Nghiên cứu sự biến đổi của ngôn ngữ qua các giai đoạn lịch sử từ thế kỷ XII đến thế kỷ XX là hướng tiếp cận lịch đại (theo trục thời gian)."
+      },
+      {
+        id: 81, chapter: 3,
+        q: "Đề tài nào dưới đây thuộc hướng nghiên cứu ĐỒNG ĐẠI?",
+        options: [
+          "Truy tìm nguồn gốc biến âm của từ \"mười\" từ tiếng Việt – Mường cổ đến nay.",
+          "Khảo sát hệ thống nguyên âm đơn và cấu trúc câu đơn tiếng Việt ở giai đoạn hiện tại.",
+          "Quá trình mất âm đầu tổ hợp phụ âm cổ (như *tl-, *bl-) trong lịch sử tiếng Việt.",
+          "Sự phát triển nghĩa của từ \"của\" từ danh từ cổ sang quan hệ từ qua các thế kỷ."
+        ],
+        answer: 1,
+        explain: "Khảo sát hệ thống cấu trúc ngôn ngữ tại một lát cắt thời gian xác định (giai đoạn hiện tại) là nghiên cứu đồng đại."
+      },
+      {
+        id: 82, chapter: 3,
+        q: "Mối quan hệ giữa hai phương diện nghiên cứu đồng đại và lịch đại là gì?",
+        options: [
+          "Loại trừ nhau hoàn toàn, đã nghiên cứu đồng đại thì không được dùng tri thức lịch đại.",
+          "Bổ sung cho nhau để nhận thức toàn diện ngôn ngữ: trạng thái đồng đại hiện nay là kết quả của biến đổi lịch đại, và biến đổi lịch đại diễn ra qua các lát cắt đồng đại kế tiếp.",
+          "Chỉ có nghiên cứu lịch đại mới khoa học, còn đồng đại là sai lầm.",
+          "Nghiên cứu đồng đại chỉ áp dụng cho chữ viết; lịch đại chỉ áp dụng cho ngữ âm."
+        ],
+        answer: 1,
+        explain: "Đồng đại giúp hiểu cấu trúc hệ thống vận hành ở một thời kỳ, còn lịch đại giải thích nguồn gốc và quy luật chuyển hóa tạo nên trạng thái đó."
+      },
+      {
+        id: 83, chapter: 3,
+        q: "Tính độc lập tương đối của ngôn ngữ thể hiện ở nội dung nào sau đây?",
+        options: [
+          "Ngôn ngữ tồn tại và biến đổi theo quy luật nội tại riêng, không thay đổi tức thời theo ý muốn chủ quan cá nhân hay sự thay đổi chế độ chính trị.",
+          "Ngôn ngữ hoàn toàn tách rời xã hội và không chịu bất kỳ ảnh hưởng nào từ văn hóa, lịch sử.",
+          "Ngôn ngữ là hệ thống khép kín, không bao giờ vay mượn từ ngữ của dân tộc khác.",
+          "Ngôn ngữ không biến đổi qua hàng nghìn năm lịch sử."
+        ],
+        answer: 0,
+        explain: "Tuy chịu ảnh hưởng từ xã hội, ngôn ngữ vẫn có đời sống và quy luật biến đổi nội tại tương đối độc lập, không lệ thuộc vào ý chí cá nhân."
+      },
+      {
+        id: 84, chapter: 3,
+        q: "Trong câu \"Mẹ đang nấu cơm\", quan hệ giữa \"Mẹ\" với các từ có thể thay thế vào vị trí đó như \"Bố\", \"Chị\", \"Bà\" là quan hệ gì?",
+        options: [
+          "Quan hệ tuyến tính (ngữ đoạn – chiều ngang).",
+          "Quan hệ cấp bậc (tôn ti).",
+          "Quan hệ liên tưởng (hệ hình – chiều dọc).",
+          "Quan hệ lịch đại."
+        ],
+        answer: 2,
+        explain: "Quan hệ liên tưởng (hệ hình – chiều dọc) là quan hệ giữa yếu tố đang hiện diện với các yếu tố cùng loại nằm trong trí nhớ có thể thay thế cho nhau ở cùng vị trí."
+      },
+      {
+        id: 85, chapter: 3,
+        q: "Trong câu \"Trời hôm nay rất trong xanh\", mối quan hệ kết hợp giữa \"rất\" và \"trong xanh\" (cùng hiện diện kế tiếp nhau trong chuỗi lời nói) là quan hệ nào?",
+        options: [
+          "Quan hệ tuyến tính (ngữ đoạn – chiều ngang).",
+          "Quan hệ liên tưởng (hệ hình – chiều dọc).",
+          "Quan hệ cấp bậc (tôn ti).",
+          "Quan hệ đồng âm."
+        ],
+        answer: 0,
+        explain: "Các yếu tố đồng thời xuất hiện và kết hợp trực tiếp với nhau theo thứ tự trước – sau trong chuỗi lời nói tạo nên quan hệ tuyến tính (ngữ đoạn)."
+      },
+      {
+        id: 86, chapter: 3,
+        q: "Tại sao nói quan hệ tuyến tính là quan hệ \"hiện diện\" (in praesentia), còn quan hệ liên tưởng là quan hệ \"vắng mặt\" (in absentia)?",
+        options: [
+          "Vì trong quan hệ tuyến tính các đơn vị cùng có mặt trực tiếp trong câu; còn trong quan hệ liên tưởng các đơn vị cùng loại nằm trong trí nhớ (vắng mặt trong câu) nhưng có thể thay thế tại một vị trí.",
+          "Vì quan hệ tuyến tính chỉ tồn tại trong đầu người nói và không bao giờ phát âm ra.",
+          "Vì quan hệ liên tưởng bắt buộc phải viết tất cả các từ thay thế vào cùng một câu.",
+          "Vì quan hệ tuyến tính không có trong ngôn ngữ nói."
+        ],
+        answer: 0,
+        explain: "Các thành tố kết hợp theo trục ngang cùng hiện hữu nối tiếp nhau; còn các thành tố đối vị theo trục dọc nằm trong tiềm năng lựa chọn của hệ thống."
+      },
+      {
+        id: 87, chapter: 3,
+        q: "Xét câu \"Sinh viên học tiếng Anh\". Ở vị trí của từ \"tiếng Anh\", ta có thể thay bằng \"tiếng Pháp\", \"ngôn ngữ học\", \"tin học\"; việc thay thế này dựa trên trục quan hệ nào?",
+        options: [
+          "Quan hệ liên tưởng (hệ hình).",
+          "Quan hệ tuyến tính (ngữ đoạn).",
+          "Quan hệ cấp bậc (tôn ti).",
+          "Quan hệ nhân quả tự nhiên."
+        ],
+        answer: 0,
+        explain: "Nhóm các từ cùng loại ngữ pháp – ngữ nghĩa có khả năng thay thế nhau tại cùng một khe vị trí trong câu tạo thành một hệ hình liên tưởng."
+      },
+      {
+        id: 88, chapter: 3,
+        q: "Phát biểu nào sau đây đúng về quan hệ tuyến tính và quan hệ cấp bậc (tôn ti)?",
+        options: [
+          "Quan hệ tuyến tính là quan hệ kết hợp theo chiều ngang giữa các yếu tố cùng hiện diện kế tiếp nhau trong chuỗi lời nói; quan hệ cấp bậc là quan hệ giữa đơn vị bậc thấp và đơn vị bậc cao trong hệ thống (âm vị – hình vị – từ – câu).",
+          "Quan hệ tuyến tính chỉ tồn tại ở bậc câu; quan hệ cấp bậc chỉ tồn tại ở bậc âm vị.",
+          "Quan hệ cấp bậc là quan hệ nối tiếp trước – sau của các từ trong phát ngôn.",
+          "Quan hệ tuyến tính là quan hệ giữa các từ đồng nghĩa có thể thay thế cho nhau."
+        ],
+        answer: 0,
+        explain: "Quan hệ tuyến tính (ngữ đoạn) diễn ra theo chiều ngang kết hợp; quan hệ cấp bậc (tôn ti) là quan hệ bao hàm giữa các cấp độ cấu trúc lớn – nhỏ."
+      },
+      {
+        id: 89, chapter: 3,
+        q: "Nhận định nào sau đây mô tả ĐÚNG quan hệ cấp bậc (tôn ti) giữa các đơn vị ngôn ngữ?",
+        options: [
+          "Các đơn vị đồng loại đứng ở cùng một bậc có thể thay thế cho nhau tại một vị trí của câu.",
+          "Đơn vị bậc thấp là thành tố cấu tạo nên đơn vị bậc cao, đồng thời đơn vị bậc cao hơn bao hàm đơn vị bậc thấp hơn (như hình vị nằm trong từ, từ nằm trong câu).",
+          "Mọi đơn vị ngôn ngữ đều nằm ngang hàng trên một cấp độ duy nhất.",
+          "Quan hệ cấp bậc chỉ xét giữa chữ viết và âm thanh."
+        ],
+        answer: 1,
+        explain: "Quan hệ tôn ti (cấp bậc) thể hiện tính tầng bậc của hệ thống: các đơn vị thuộc cấp độ thấp kết hợp tạo nên đơn vị ở cấp độ cao hơn (âm vị → hình vị → từ → câu)."
+      },
+      {
+        id: 90, chapter: 3,
+        q: "Phân tích câu \"Bé ngủ\" thành 2 từ (\"Bé\", \"ngủ\"), từ \"ngủ\" gồm 1 hình vị và các âm vị /ŋ/, /u/, thanh hỏi; sơ đồ phân tích tầng bậc này phản ánh trực tiếp mối quan hệ nào?",
+        options: [
+          "Quan hệ cấp bậc (tôn ti).",
+          "Quan hệ đồng nghĩa.",
+          "Quan hệ lịch đại.",
+          "Tính võ đoán."
+        ],
+        answer: 0,
+        explain: "Việc phân tách từ bậc câu xuống từ, hình vị rồi xuống âm vị thể hiện rõ quan hệ bao hàm và cấu tạo giữa các cấp độ đơn vị (tôn ti)."
+      },
+
+      // ==================== CHƯƠNG 4 (30 câu: 91 - 120) ====================
+      {
+        id: 91, chapter: 4,
+        q: "Mục đích và phương pháp chủ yếu của việc phân loại ngôn ngữ theo nguồn gốc là gì?",
+        options: [
+          "Xác định mức độ phát triển văn hóa của các dân tộc bằng phương pháp thống kê.",
+          "Xác định quan hệ họ hàng giữa các ngôn ngữ bằng phương pháp so sánh – lịch sử.",
+          "Xác định cách chia động từ bằng phương pháp miêu tả đồng đại.",
+          "Xác định loại hình chữ viết bằng phương pháp phân tích nét chữ."
+        ],
+        answer: 1,
+        explain: "Phân loại theo nguồn gốc nhằm xác lập các họ (ngữ hệ) ngôn ngữ có chung nguồn gốc lịch sử thông qua phương pháp so sánh – lịch sử."
+      },
+      {
+        id: 92, chapter: 4,
+        q: "Trong phương pháp so sánh – lịch sử, khái niệm \"ngôn ngữ mẹ\" (ngôn ngữ cơ sở / tiền thân) được hiểu là gì?",
+        options: [
+          "Ngôn ngữ có số lượng người nói đông nhất thế giới hiện nay.",
+          "Ngôn ngữ gốc cổ xưa chung mà từ đó qua quá trình phân hóa lịch sử đã nảy sinh ra nhiều ngôn ngữ con cháu có quan hệ họ hàng trong cùng một ngữ hệ.",
+          "Ngôn ngữ được dùng để giảng dạy trong trường học.",
+          "Ngôn ngữ đầu tiên mà một cá nhân học được khi trưởng thành."
+        ],
+        answer: 1,
+        explain: "Ví dụ tiếng Latinh bình dân là ngôn ngữ mẹ của nhóm Rô-man (Pháp, Tây Ban Nha, Ý, Bồ Đào Nha, Rumani)."
+      },
+      {
+        id: 93, chapter: 4,
+        q: "Khi áp dụng phương pháp so sánh – lịch sử, nhà ngôn ngữ học căn cứ chủ yếu vào yếu tố nào?",
+        options: [
+          "Các từ ngữ vay mượn hiện đại trong khoa học và công nghệ.",
+          "Cấu trúc trật tự từ trong câu văn bản hành chính.",
+          "Lớp từ vựng cơ bản (chỉ bộ phận cơ thể, số đếm, họ hàng, hiện tượng tự nhiên...) và quy luật tương ứng ngữ âm có hệ thống.",
+          "Sự giống nhau ngẫu nhiên về một vài từ tượng thanh."
+        ],
+        answer: 2,
+        explain: "Từ vựng cơ bản ít vay mượn kết hợp với các quy luật biến đổi và tương ứng ngữ âm đều đặn là cơ sở tin cậy để chứng minh quan hệ họ hàng."
+      },
+      {
+        id: 94, chapter: 4,
+        q: "Vì sao khi tìm quan hệ họ hàng giữa các ngôn ngữ theo phương pháp so sánh – lịch sử, người ta KHÔNG dựa vào lớp từ vay mượn như \"cà phê\", \"ra-đi-ô\", \"internet\"?",
+        options: [
+          "Vì các từ vay mượn chỉ phản ánh sự tiếp xúc văn hóa – kinh tế giữa các cộng đồng, không chứng minh hai ngôn ngữ sinh ra từ cùng một ngôn ngữ mẹ.",
+          "Vì từ vay mượn không bao giờ có mặt trong từ điển.",
+          "Vì từ vay mượn thuộc về ngữ pháp chứ không thuộc từ vựng.",
+          "Vì chỉ các ngôn ngữ biến hình mới có hiện tượng vay mượn từ."
+        ],
+        answer: 0,
+        explain: "Hai ngôn ngữ khác họ hoàn toàn (như tiếng Việt và tiếng Pháp) vẫn có nhiều từ vay mượn giống nhau do giao lưu lịch sử; chỉ lớp từ vựng cơ bản có tương ứng ngữ âm quy luật mới phản ánh quan hệ họ hàng."
+      },
+      {
+        id: 95, chapter: 4,
+        q: "Hiện tượng cặp từ cơ bản giữa các ngôn ngữ cùng họ có sự biến đổi âm thanh đều đặn (VD: Latin pater – Anh father – Đức Vater; hay tiếng Việt \"tay, tóc\" tương ứng đều đặn với tiếng Mường) chứng tỏ đặc điểm nào của phương pháp so sánh – lịch sử?",
+        options: [
+          "Sự trùng hợp ngẫu nhiên do từ tượng thanh.",
+          "Quy luật tương ứng ngữ âm có tính hệ thống trên lớp từ vựng cơ bản.",
+          "Sự đồng nhất hoàn toàn về trật tự câu.",
+          "Ảnh hưởng của việc sử dụng chung một bảng chữ cái."
+        ],
+        answer: 1,
+        explain: "Tương ứng ngữ âm có tính quy luật (không phải giống nhau ngẫu nhiên vài từ lẻ tẻ) là tiêu chuẩn cốt lõi của phương pháp so sánh – lịch sử."
+      },
+      {
+        id: 96, chapter: 4,
+        q: "Ngoài lớp từ vựng cơ bản và quy luật tương ứng ngữ âm, ở các ngôn ngữ biến hình, phương pháp so sánh – lịch sử còn coi trọng yếu tố nào vì rất khó vay mượn?",
+        options: [
+          "Tên thương hiệu công ty đa quốc gia.",
+          "Các hình thái ngữ pháp cổ xưa bền vững (như hệ thống biến tố chia ngôi/cách, đại từ nhân xưng gốc).",
+          "Các câu thành ngữ hiện đại trên mạng.",
+          "Cỡ chữ in ấn trong sách giáo khoa."
+        ],
+        answer: 1,
+        explain: "Một ngôn ngữ có thể vay mượn rất nhiều từ mới nhưng hiếm khi vay mượn hệ thống biến tố ngữ pháp cốt lõi và đại từ nhân xưng."
+      },
+      {
+        id: 97, chapter: 4,
+        q: "Theo phân loại ngôn ngữ theo nguồn gốc, tiếng Việt thuộc ngữ hệ (họ) ngôn ngữ nào?",
+        options: [
+          "Ngữ hệ Hán – Tạng.",
+          "Ngữ hệ Ấn – Âu.",
+          "Ngữ hệ Nam Á (nhóm Việt – Mường).",
+          "Ngữ hệ Thái – Kađai."
+        ],
+        answer: 2,
+        explain: "Tiếng Việt thuộc ngữ hệ Nam Á (nhóm ngôn ngữ Việt – Mường, tách ra từ khối Môn – Khơ-me cổ)."
+      },
+      {
+        id: 98, chapter: 4,
+        q: "Xét về quan hệ nguồn gốc (họ hàng), tiếng Việt gần gũi nhất với ngôn ngữ nào sau đây?",
+        options: [
+          "Tiếng Hán.",
+          "Tiếng Mường.",
+          "Tiếng Anh.",
+          "Tiếng Nhật."
+        ],
+        answer: 1,
+        explain: "Tiếng Việt và tiếng Mường nằm chung trong tiểu nhóm Việt – Mường (thuộc họ Nam Á), có quan hệ họ hàng gần gũi trực tiếp nhất."
+      },
+      {
+        id: 99, chapter: 4,
+        q: "Cặp ngôn ngữ nào sau đây có cùng nguồn gốc thuộc ngữ hệ Ấn – Âu?",
+        options: [
+          "Tiếng Anh và tiếng Nga.",
+          "Tiếng Việt và tiếng Trung Quốc.",
+          "Tiếng Nhật và tiếng Thái.",
+          "Tiếng Hán và tiếng Mường."
+        ],
+        answer: 0,
+        explain: "Tiếng Anh (nhóm Giéc-man) và tiếng Nga (nhóm Xla-vơ) đều thuộc ngữ hệ Ấn – Âu."
+      },
+      {
+        id: 100, chapter: 4,
+        q: "Nhóm ngôn ngữ nào sau đây đều thuộc ngữ hệ Nam Á?",
+        options: [
+          "Tiếng Việt, tiếng Mường, tiếng Khơ-me, tiếng Ba-na.",
+          "Tiếng Việt, tiếng Hán, tiếng Nhật, tiếng Hàn.",
+          "Tiếng Thái, tiếng Tày, tiếng Nùng, tiếng Lào.",
+          "Tiếng Chăm, tiếng Ê-đê, tiếng Gia-rai, tiếng Indonesia."
+        ],
+        answer: 0,
+        explain: "Tiếng Việt, Mường (nhóm Việt – Mường) và Khơ-me, Ba-na (nhóm Môn – Khơ-me) đều thuộc ngữ hệ Nam Á."
+      },
+      {
+        id: 101, chapter: 4,
+        q: "Các ngôn ngữ như tiếng Chăm, tiếng Ê-đê, tiếng Gia-rai, tiếng Mã Lai, tiếng Indonesia thuộc ngữ hệ nào?",
+        options: [
+          "Ngữ hệ Nam Á.",
+          "Ngữ hệ Nam Đảo (Mã Lai – Đa Đảo).",
+          "Ngữ hệ Hán – Tạng.",
+          "Ngữ hệ Ấn – Âu."
+        ],
+        answer: 1,
+        explain: "Chăm, Ê-đê, Gia-rai, Mã Lai, Indonesia cùng nằm trong ngữ hệ Nam Đảo (Austronesian)."
+      },
+      {
+        id: 102, chapter: 4,
+        q: "Các ngôn ngữ như tiếng Tày, tiếng Nùng, tiếng Thái, tiếng Lào thuộc ngữ hệ nào?",
+        options: [
+          "Ngữ hệ Thái – Kađai.",
+          "Ngữ hệ Nam Á.",
+          "Ngữ hệ Ấn – Âu.",
+          "Ngữ hệ Xê-mít."
+        ],
+        answer: 0,
+        explain: "Tiếng Tày, Nùng, Thái, Lào là các ngôn ngữ thuộc ngữ hệ Thái – Kađai."
+      },
+      {
+        id: 103, chapter: 4,
+        q: "Nhóm ngôn ngữ nào sau đây thuộc ngữ hệ Hán – Tạng?",
+        options: [
+          "Tiếng Hán, tiếng Tạng, tiếng Miến.",
+          "Tiếng Anh, tiếng Đức, tiếng Hà Lan.",
+          "Tiếng Việt, tiếng Mường, tiếng Khơ-me.",
+          "Tiếng Pháp, tiếng Tây Ban Nha, tiếng Ý."
+        ],
+        answer: 0,
+        explain: "Tiếng Hán (Trung Quốc), tiếng Tạng và tiếng Miến (Myanmar) thuộc ngữ hệ Hán – Tạng; tiếng Anh/Đức/Hà Lan và Pháp/Tây Ban Nha/Ý thuộc ngữ hệ Ấn – Âu."
+      },
+      {
+        id: 104, chapter: 4,
+        q: "Cơ sở để phân loại ngôn ngữ theo loại hình là gì?",
+        options: [
+          "Dựa vào nguồn gốc lịch sử xuất phát từ cùng một ngôn ngữ mẹ.",
+          "Dựa vào vị trí địa lý phân bố của các quốc gia sử dụng ngôn ngữ đó.",
+          "Dựa vào đặc điểm cấu trúc bên trong của ngôn ngữ (chủ yếu là cấu tạo hình thái của từ và cách biểu hiện ý nghĩa, quan hệ ngữ pháp).",
+          "Dựa vào số lượng người sử dụng làm tiếng mẹ đẻ."
+        ],
+        answer: 2,
+        explain: "Phân loại theo loại hình dựa vào cấu trúc ngữ pháp (hình thái từ và phương thức ngữ pháp), không phụ thuộc nguồn gốc họ hàng."
+      },
+      {
+        id: 105, chapter: 4,
+        q: "Vì sao tiếng Việt (thuộc họ Nam Á) và tiếng Trung Quốc (thuộc họ Hán – Tạng) khác nhau về nguồn gốc nhưng lại được xếp vào CÙNG loại hình ngôn ngữ đơn lập?",
+        options: [
+          "Vì phân loại theo loại hình dựa trên sự giống nhau về cấu trúc ngữ pháp hiện tại (từ không biến hình, dùng trật tự từ và hư từ), không phụ thuộc vào nguồn gốc lịch sử.",
+          "Vì hai dân tộc nằm ở gần nhau về mặt địa lý nên bắt buộc phải có chung nguồn gốc.",
+          "Vì cả hai ngôn ngữ đều dùng cùng một bộ chữ viết ghi âm tố.",
+          "Vì từ vựng cơ bản của hai ngôn ngữ giống nhau 100%."
+        ],
+        answer: 0,
+        explain: "Phân loại loại hình xét đặc điểm cấu trúc ngữ pháp của bản thân ngôn ngữ (đồng đại), độc lập với tiêu chí phả hệ nguồn gốc (lịch đại)."
+      },
+      {
+        id: 106, chapter: 4,
+        q: "Xét về mặt LOẠI HÌNH ngôn ngữ, tiếng Việt gần gũi nhất với ngôn ngữ nào sau đây?",
+        options: [
+          "Tiếng Nga.",
+          "Tiếng Hán (Trung Quốc).",
+          "Tiếng Thổ Nhĩ Kỳ.",
+          "Tiếng Nhật."
+        ],
+        answer: 1,
+        explain: "Tiếng Việt và tiếng Hán đều thuộc loại hình đơn lập; tiếng Nga thuộc loại hình hòa kết; tiếng Thổ Nhĩ Kỳ và tiếng Nhật thuộc loại hình chắp dính."
+      },
+      {
+        id: 107, chapter: 4,
+        q: "Đặc điểm nào sau đây KHÔNG đúng đối với ngôn ngữ thuộc loại hình đơn lập (như tiếng Việt, tiếng Trung)?",
+        options: [
+          "Từ không biến đổi hình thái.",
+          "Hình vị thường trùng với âm tiết.",
+          "Dùng trật tự từ và hư từ để biểu hiện quan hệ ngữ pháp là chính.",
+          "Động từ biến đổi hình thái chặt chẽ theo ngôi, thì và thể thông qua hệ thống biến tố hậu tố."
+        ],
+        answer: 3,
+        explain: "Ngôn ngữ đơn lập không biến đổi hình thái từ theo ngôi, thì, thể; đây là đặc trưng của ngôn ngữ hòa kết (biến hình)."
+      },
+      {
+        id: 108, chapter: 4,
+        q: "Đặc trưng \"hình vị thường trùng với âm tiết\" ở ngôn ngữ đơn lập có biểu hiện cụ thể nào trong tiếng Việt?",
+        options: [
+          "Mỗi từ tiếng Việt luôn có tối thiểu 3 âm tiết gắn phụ tố nối tiếp nhau.",
+          "Phần lớn mỗi âm tiết (tiếng) đứng độc lập đều tương ứng với một đơn vị có nghĩa (hình vị) và không bị cắt xẻ nhỏ hơn thành phụ tố biến hình.",
+          "Không có bất kỳ từ đa âm tiết nào trong tiếng Việt.",
+          "Mỗi âm tiết tiếng Việt chỉ biểu thị duy nhất một âm vị."
+        ],
+        answer: 1,
+        explain: "Trong tiếng Việt, ranh giới âm tiết và hình vị thường trùng khít (trừ một số ít từ đơn đa tiết như cà phê, xà phòng hoặc láy âm)."
+      },
+      {
+        id: 109, chapter: 4,
+        q: "Sự khác biệt cơ bản giữa loại hình hòa kết (biến hình) và loại hình chắp dính là gì?",
+        options: [
+          "Ở ngôn ngữ hòa kết (như tiếng Anh, tiếng Nga), phụ tố kết hợp chặt chẽ với căn tố (có thể biến đổi vỏ âm thanh căn tố và một phụ tố kiêm nhiều ý nghĩa ngữ pháp); ở ngôn ngữ chắp dính, các phụ tố gắn nối tiếp và mỗi phụ tố chỉ mang một ý nghĩa ngữ pháp cố định.",
+          "Ngôn ngữ hòa kết không có phụ tố; ngôn ngữ chắp dính không có căn tố.",
+          "Ngôn ngữ hòa kết hoàn toàn không biến đổi hình thái từ; ngôn ngữ chắp dính không dùng phụ tố.",
+          "Ngôn ngữ chắp dính luôn giữ nguyên từ không biến đổi và chỉ dùng hư từ rời."
+        ],
+        answer: 0,
+        explain: "Trong ngôn ngữ chắp dính, ranh giới căn tố – phụ tố rõ ràng và mỗi phụ tố biểu thị một ý nghĩa ngữ pháp riêng biệt (1-1); còn ở hòa kết có hiện tượng dung hợp và biến đổi căn tố."
+      },
+      {
+        id: 110, chapter: 4,
+        q: "Những đặc điểm nào dưới đây tiêu biểu cho ngôn ngữ thuộc loại hình HÒA KẾT (BIẾN HÌNH)?",
+        options: [
+          "Từ hoàn toàn bất biến, không phân biệt căn tố với phụ tố.",
+          "Có sự biến đổi hình thái từ (biến tố bên trong căn tố hoặc phụ tố gắn chặt vào căn tố), trong đó một phụ tố có thể mang đồng thời nhiều ý nghĩa ngữ pháp.",
+          "Mỗi phụ tố chỉ mang đúng một ý nghĩa ngữ pháp duy nhất và gắn lỏng lẻo theo chuỗi.",
+          "Mọi quan hệ ngữ pháp trong câu chỉ được thể hiện bằng thanh điệu."
+        ],
+        answer: 1,
+        explain: "Ngôn ngữ hòa kết (Nga, Latin, Đức, Anh...) có căn tố và phụ tố dung hợp chặt chẽ, hay biến đổi cả nguyên/phụ âm trong căn tố và biến tố kiêm nhiệm nhiều nghĩa ngữ pháp."
+      },
+      {
+        id: 111, chapter: 4,
+        q: "Trong tiếng Anh, hậu tố -s ở động từ \"walks\" (trong \"He walks\") biểu thị đồng thời cả ngôi thứ 3, số ít, thì hiện tại đơn và thức trần thuật. Hiện tượng \"một phụ tố kiêm nhiều ý nghĩa ngữ pháp\" này là đặc trưng của loại hình nào?",
+        options: [
+          "Loại hình đơn lập.",
+          "Loại hình chắp dính.",
+          "Loại hình hòa kết (biến hình).",
+          "Loại hình không có từ vựng."
+        ],
+        answer: 2,
+        explain: "Sự dung hợp nhiều ý nghĩa ngữ pháp vào trong một biến tố duy nhất là đặc trưng điển hình của loại hình hòa kết."
+      },
+      {
+        id: 112, chapter: 4,
+        q: "Ngôn ngữ thuộc loại hình CHẮP DÍNH (như tiếng Nhật, tiếng Hàn, tiếng Thổ Nhĩ Kỳ) có đặc điểm nổi bật nào?",
+        options: [
+          "Hoàn toàn không dùng phụ tố để biểu thị ý nghĩa ngữ pháp.",
+          "Các phụ tố gắn nối tiếp một cách máy móc/cơ giới vào căn tố ít biến đổi, mỗi phụ tố chỉ mang một ý nghĩa ngữ pháp cố định.",
+          "Một phụ tố duy nhất luôn biểu thị đồng thời cả ngôi, số, giống, cách và thì.",
+          "Ranh giới giữa âm tiết và hình vị luôn trùng nhau tuyệt đối."
+        ],
+        answer: 1,
+        explain: "Đặc trưng của chắp dính (niêm kết) là tính đơn nghĩa 1–1 của từng phụ tố và sự kết nối cơ giới dễ tách ranh giới vào căn tố."
+      },
+      {
+        id: 113, chapter: 4,
+        q: "Sự phân biệt căn tố và phụ tố giữ vai trò trung tâm trong hai loại hình ngôn ngữ nào sau đây?",
+        options: [
+          "Loại hình hòa kết và loại hình chắp dính.",
+          "Loại hình đơn lập và loại hình từ tượng thanh.",
+          "Chỉ riêng loại hình đơn lập.",
+          "Chỉ có trong chữ viết tượng hình."
+        ],
+        answer: 0,
+        explain: "Cả hòa kết và chắp dính đều dựa vào kết hợp căn tố + phụ tố (chỉ khác nhau ở mức độ gắn kết và tính đa nghĩa hay đơn nghĩa của phụ tố)."
+      },
+      {
+        id: 114, chapter: 4,
+        q: "Xét câu tiếng Việt: \"Con mèo đuổi con chuột\" và \"Con chuột đuổi con mèo\"; đồng thời xét \"Tôi đã ăn cơm\" vs \"Tôi sẽ ăn cơm\". Phân tích này chứng tỏ điều gì?",
+        options: [
+          "Tiếng Việt thuộc loại hình hòa kết vì động từ \"đuổi\", \"ăn\" biến đổi nghĩa.",
+          "Tiếng Việt thuộc loại hình đơn lập, biểu hiện quan hệ và ý nghĩa ngữ pháp bằng trật tự từ và hư từ, hình thức từ giữ nguyên không biến đổi.",
+          "Tiếng Việt thuộc loại hình chắp dính vì từ \"đã\", \"sẽ\" là các phụ tố gắn liền vào sau động từ.",
+          "Tiếng Việt thuộc ngữ hệ Ấn – Âu do có trật tự Chủ – Vị – Tân."
+        ],
+        answer: 1,
+        explain: "Khi đổi vai chủ thể/đối tượng hoặc thời gian, hình thái các từ không thay đổi mà chỉ thay đổi vị trí (trật tự từ) và dùng thêm hư từ (đã, sẽ) — đây là căn cứ xếp tiếng Việt vào loại hình đơn lập."
+      },
+      {
+        id: 115, chapter: 4,
+        q: "Xét cặp cụm từ tiếng Việt: \"nhà trường\" vs \"trường nhà\"; \"bàn gỗ\" vs \"gỗ bàn\". Sự thay đổi vai trò chính – phụ và nghĩa ngữ pháp khi chỉ đổi vị trí hai từ cho thấy điều gì?",
+        options: [
+          "Tiếng Việt dùng biến tố cách để phân biệt định ngữ.",
+          "Tiếng Việt biểu hiện quan hệ ngữ pháp chủ yếu bằng trật tự từ mà không cần biến đổi hình thái của từ.",
+          "\"nhà\" và \"trường\" là hai phụ tố chắp dính.",
+          "Tiếng Việt thuộc loại hình hòa kết."
+        ],
+        answer: 1,
+        explain: "Trong tiếng Việt, yếu tố đứng trước thường làm trung tâm, yếu tố đứng sau làm định ngữ (trật tự chính – phụ), chứng minh sức mạnh ngữ pháp của trật tự từ trong ngôn ngữ đơn lập."
+      },
+      {
+        id: 116, chapter: 4,
+        q: "Xét câu tiếng Việt: \"Hai quyển sách mới này rất hay\". Vì sao danh từ \"sách\" không đổi thành dạng số nhiều như \"books\" trong tiếng Anh?",
+        options: [
+          "Vì tiếng Việt không có khái niệm số nhiều trong tư duy.",
+          "Vì tiếng Việt thuộc loại hình đơn lập: từ không biến đổi hình thái theo phạm trù số mà dùng từ chỉ số lượng/hư từ đứng trước (như hai, những, các) để biểu thị số lượng.",
+          "Vì trong tiếng Việt, từ \"quyển\" là biến tố gắn chặt vào trong âm tiết \"sách\".",
+          "Vì danh từ tiếng Việt không bao giờ kết hợp được với số từ."
+        ],
+        answer: 1,
+        explain: "Không biến đổi vỏ âm thanh của danh từ mà sử dụng các từ phụ trợ (những, các, hai, nhiều...) là biểu hiện điển hình của cơ chế đơn lập."
+      },
+      {
+        id: 117, chapter: 4,
+        q: "Xét hai ví dụ sau:\n(1) Tiếng Nga: чита-ю (tôi đọc – hiện tại, ngôi 1 số ít) vs чита-л-и (họ đã đọc – quá khứ, số nhiều).\n(2) Tiếng Thổ Nhĩ Kỳ: ev (nhà) → ev-ler (những ngôi nhà) → ev-ler-de (trong những ngôi nhà).\nHai ngôn ngữ trên lần lượt thuộc loại hình nào?",
+        options: [
+          "(1) Đơn lập; (2) Hòa kết.",
+          "(1) Chắp dính; (2) Đơn lập.",
+          "(1) Hòa kết (biến hình); (2) Chắp dính.",
+          "Cả (1) và (2) đều thuộc loại hình đơn lập."
+        ],
+        answer: 2,
+        explain: "Tiếng Nga có phụ tố gộp nhiều ý nghĩa ngữ pháp (-ю vừa chỉ hiện tại vừa chỉ ngôi 1 số ít) nên thuộc loại hình hòa kết; tiếng Thổ Nhĩ Kỳ nối tiếp từng phụ tố đơn nghĩa (-ler số nhiều, -de vị trí) nên thuộc loại hình chắp dính."
+      },
+      {
+        id: 118, chapter: 4,
+        q: "Trong tiếng Hàn: chingu (bạn) → chingu-deul (các bạn) → chingu-deul-ege (cho các bạn), trong đó -deul chỉ số nhiều và -ege chỉ đối tượng nhận. Dựa vào ví dụ này, tiếng Hàn thể hiện đặc trưng của loại hình nào?",
+        options: [
+          "Loại hình đơn lập.",
+          "Loại hình hòa kết.",
+          "Loại hình chắp dính.",
+          "Loại hình không có căn tố."
+        ],
+        answer: 2,
+        explain: "Các hậu tố có chức năng ngữ pháp cố định, độc lập nhau (-deul, -ege) được gắn nối tiếp tuần tự vào căn tố chingu không biến đổi là dấu hiệu điển hình của loại hình chắp dính."
+      },
+      {
+        id: 119, chapter: 4,
+        q: "Nhận định giải thích nào sau đây ĐÚNG VÀ ĐẦY ĐỦ nhất về cơ sở xếp tiếng Việt vào loại hình ngôn ngữ đơn lập?",
+        options: [
+          "Vì tiếng Việt có 6 thanh điệu và dùng bảng chữ cái Latinh.",
+          "Vì tiếng Việt không biến đổi hình thái từ, phần lớn hình vị trùng âm tiết, và biểu hiện quan hệ/ý nghĩa ngữ pháp chủ yếu qua trật tự từ, hư từ và ngữ điệu.",
+          "Vì tiếng Việt thuộc ngữ hệ Nam Á ở vùng Đông Nam Á.",
+          "Vì tiếng Việt chỉ có từ đơn một âm tiết và không có từ ghép."
+        ],
+        answer: 1,
+        explain: "Cơ sở xếp loại hình luôn dựa trên đặc điểm ngữ pháp – hình thái (không biến hình, ranh giới hình vị/âm tiết, phương thức trật tự từ và hư từ), không dựa vào chữ viết hay địa lý."
+      },
+      {
+        id: 120, chapter: 4,
+        q: "Khi phân tích câu \"Quyển sách của bạn tôi đã đặt trên bàn\", các từ \"của\", \"đã\", \"trên\" đóng vai trò gì trong việc biểu hiện quan hệ ngữ pháp ở tiếng Việt?",
+        options: [
+          "Là các biến tố nội bộ làm thay đổi vỏ âm thanh của danh từ.",
+          "Là các hư từ kết hợp với trật tự từ để biểu thị quan hệ sở hữu, thời gian và vị trí không gian trong ngôn ngữ đơn lập.",
+          "Là các phụ tố chắp dính nối liền vào cuối từ \"bạn\".",
+          "Là các dấu hiệu tự nhiên không thuộc hệ thống ngôn ngữ."
+        ],
+        answer: 1,
+        explain: "Trong tiếng Việt, hư từ (của, đã, đang, sẽ, trên, dưới, bằng...) giữ vai trò thay thế cho hệ thống cách và thì của các ngôn ngữ biến hình."
+      },
+
+      // ==================== CHƯƠNG 5 (50 câu: 121 - 170) ====================
+      // --- Phần 1: Ngữ âm (16 câu: 121 - 136) ---
+      {
+        id: 121, chapter: 5,
+        q: "Nhận định nào sau đây nêu đúng khái niệm và các cơ sở tự nhiên của ngữ âm?",
+        options: [
+          "Ngữ âm là toàn bộ hệ thống chữ viết của ngôn ngữ, được nghiên cứu trên cơ sở toán học và đồ họa.",
+          "Ngữ âm là mặt vật chất âm thanh của ngôn ngữ do bộ máy phát âm tạo ra và được cảm nhận bằng thính giác; gồm cơ sở vật lý (âm học) và cơ sở sinh lý (cấu âm – bộ máy phát âm).",
+          "Ngữ âm chỉ nghiên cứu nghĩa của từ, không liên quan đến sóng âm hay dây thanh.",
+          "Ngữ âm chỉ tồn tại trong ngôn ngữ biến hình, không có ở ngôn ngữ đơn lập."
+        ],
+        answer: 1,
+        explain: "Ngữ âm là vỏ âm thanh của ngôn ngữ, có hai mặt tự nhiên là cơ sở vật lý (sóng âm, đặc trưng âm học) và cơ sở sinh lý (hoạt động của bộ máy phát âm)."
+      },
+      {
+        id: 122, chapter: 5,
+        q: "Vì sao ngữ âm vừa mang tính tự nhiên vừa mang tính xã hội?",
+        options: [
+          "Vì bộ máy phát âm và sóng âm tuân theo quy luật sinh học – vật lý chung của con người (tính tự nhiên), nhưng việc chọn lọc âm nào để khu biệt nghĩa lại do quy ước riêng của từng cộng đồng (tính xã hội).",
+          "Vì âm thanh ngôn ngữ phát ra từ tự nhiên như tiếng sấm rồi xã hội ghi âm lại.",
+          "Vì chỉ nguyên âm mang tính tự nhiên, còn phụ âm mang tính sinh học.",
+          "Vì mỗi cá nhân có bộ máy phát âm hoàn toàn khác loài người."
+        ],
+        answer: 0,
+        explain: "Cơ chế phát âm – truyền âm có tính tự nhiên giống nhau ở mọi người, nhưng hệ thống âm vị và quy tắc kết hợp âm là sản phẩm quy ước xã hội."
+      },
+      {
+        id: 123, chapter: 5,
+        q: "Trong cơ sở sinh lý (cấu âm) của ngữ âm, bộ phận nào đóng vai trò nguồn phát luồng hơi và bộ phận nào trực tiếp rung động tạo ra thanh (tính hữu thanh/vô thanh)?",
+        options: [
+          "Răng tạo luồng hơi; môi tạo độ rung thanh.",
+          "Phổi tạo luồng hơi; dây thanh (trong thanh hầu) trực tiếp rung động tạo thanh.",
+          "Khoang mũi tạo luồng hơi; lưỡi gà tạo toàn bộ âm vô thanh.",
+          "Vòm miệng cứng tạo luồng hơi; khí quản đóng kín hoàn toàn khi phát âm."
+        ],
+        answer: 1,
+        explain: "Phổi (kết hợp cơ hoành, lồng ngực) đẩy luồng hơi đi lên qua khí quản; dây thanh trong thanh hầu khép/mở và rung động tạo nên tiếng thanh và cao độ."
+      },
+      {
+        id: 124, chapter: 5,
+        q: "Trong bộ máy phát âm, đâu là nhóm các cơ quan cấu âm CHỦ ĐỘNG (có thể cử động linh hoạt để tạo âm)?",
+        options: [
+          "Răng trên, lợi, ngạc cứng.",
+          "Lưỡi, môi dưới, dây thanh, lưỡi con (ngạc mềm).",
+          "Xương hàm trên và sống mũi.",
+          "Tất cả các cơ quan phát âm đều cố định bất động."
+        ],
+        answer: 1,
+        explain: "Lưỡi, môi dưới, ngạc mềm và dây thanh di chuyển linh hoạt chạm hoặc hướng về các cơ quan thụ động (răng trên, lợi, ngạc cứng) để tạo vị trí cấu âm."
+      },
+      {
+        id: 125, chapter: 5,
+        q: "Sự khác nhau cơ bản về mặt cấu âm giữa NGUYÊN ÂM và PHỤ ÂM là gì?",
+        options: [
+          "Nguyên âm phát âm khi luồng hơi thoát ra tự do không bị cản trở và dây thanh rung đều (hữu thanh); phụ âm phát âm khi luồng hơi bị cản trở tại một điểm nào đó trong khoang phát âm.",
+          "Phụ âm luôn thoát ra tự do hoàn toàn, còn nguyên âm bị tắc hoàn toàn.",
+          "Nguyên âm luôn là âm vô thanh, còn phụ âm luôn là âm hữu thanh.",
+          "Nguyên âm chỉ tồn tại ở đầu âm tiết tiếng Việt, không đứng giữa vần."
+        ],
+        answer: 0,
+        explain: "Khi phát âm nguyên âm, đường thoát hơi thông thoáng và độ căng đều toàn bộ bộ máy phát âm; khi phát âm phụ âm có điểm cản trở (tắc, xát, rung...) tạo tiếng động."
+      },
+      {
+        id: 126, chapter: 5,
+        q: "Đặc trưng âm học nào của âm thanh ngôn ngữ phụ thuộc vào TẦN SỐ dao động của dây thanh và đóng vai trò quyết định đối với thanh điệu, ngữ điệu?",
+        options: [
+          "Cường độ.",
+          "Trường độ.",
+          "Cao độ.",
+          "Âm sắc."
+        ],
+        answer: 2,
+        explain: "Cao độ (độ cao – thấp của âm) phụ thuộc vào tần số dao động trong một giây của dây thanh; là yếu tố cốt lõi tạo nên thanh điệu và ngữ điệu."
+      },
+      {
+        id: 127, chapter: 5,
+        q: "Trong tiếng Việt, sự khác biệt giữa 6 thanh điệu (ngang, huyền, sắc, hỏi, ngã, nặng — như ba, bà, bá, bả, bã, bạ) được quyết định chủ yếu bởi đặc trưng âm học nào?",
+        options: [
+          "Cao độ (đường nét biến thiên tần số cơ bản theo thời gian).",
+          "Âm sắc của nguyên âm.",
+          "Số lượng phụ âm đầu.",
+          "Kích thước chữ viết trên giấy."
+        ],
+        answer: 0,
+        explain: "Thanh điệu là sự biến đổi cao độ (độ cao và hướng đi lên/xuống của giọng) có chức năng khu biệt nghĩa của từ/âm tiết."
+      },
+      {
+        id: 128, chapter: 5,
+        q: "Phân biệt nào sau đây ĐÚNG giữa cường độ và trường độ của âm thanh ngôn ngữ?",
+        options: [
+          "Cường độ phụ thuộc vào biên độ dao động (độ mạnh/to – nhỏ, góp phần tạo trọng âm); trường độ phụ thuộc vào thời gian kéo dài của dao động (tạo âm dài – âm ngắn).",
+          "Cường độ phụ thuộc vào thời gian kéo dài; trường độ phụ thuộc vào tần số dao động.",
+          "Cường độ tạo thanh điệu; trường độ tạo âm sắc phân biệt nguyên âm.",
+          "Cả cường độ và trường độ đều hoàn toàn không tham gia vào ngữ âm tiếng Việt."
+        ],
+        answer: 0,
+        explain: "Biên độ dao động càng lớn thì cường độ âm càng mạnh (to); thời gian phát âm càng lâu thì trường độ càng dài (VD phân biệt /a/ dài và /ă/ ngắn)."
+      },
+      {
+        id: 129, chapter: 5,
+        q: "Trong các đặc trưng âm học cơ bản của âm thanh ngôn ngữ, âm sắc được tạo nên bởi yếu tố nào và có vai trò gì?",
+        options: [
+          "Do tần số dao động quyết định, dùng để phân biệt độ cao – thấp của thanh điệu.",
+          "Do biên độ dao động quyết định, tạo nên độ to – nhỏ của trọng âm.",
+          "Do thời gian kéo dài của âm thanh quyết định, phân biệt âm dài – âm ngắn.",
+          "Do sự cộng hưởng và tỷ lệ các họa âm quyết định, tạo màu sắc riêng giúp phân biệt các nguyên âm và phụ âm khác nhau."
+        ],
+        answer: 3,
+        explain: "4 đặc trưng âm học: Cao độ (tần số → thanh điệu), Cường độ (biên độ → độ to/trọng âm), Trường độ (thời gian → dài/ngắn), và Âm sắc (cộng hưởng/họa âm → phân biệt chất âm)."
+      },
+      {
+        id: 130, chapter: 5,
+        q: "Ba tiêu chí chính dùng để miêu tả và phân loại nguyên âm là:",
+        options: [
+          "Vị trí của lưỡi (trước – sau), độ nâng của lưỡi (độ mở của miệng), và hình dáng của môi (tròn môi – không tròn môi).",
+          "Phương thức cấu âm (tắc – xát – rung), vị trí cấu âm, và tính hữu thanh – vô thanh.",
+          "Thanh điệu, âm đầu, và âm cuối.",
+          "Tần số cơ bản, trường độ, và số lượng âm tiết."
+        ],
+        answer: 0,
+        explain: "Nguyên âm được miêu tả chủ yếu qua 3 tiêu chí: chiều trước/sau của lưỡi, độ nâng của lưỡi (cao/trung bình/thấp) và hình dáng môi (tròn/không tròn)."
+      },
+      {
+        id: 131, chapter: 5,
+        q: "Xét theo tiêu chí vị trí của lưỡi (chiều trước – sau) và hình dáng môi, bộ ba nguyên âm tiếng Việt /i/, /ê/, /e/ cùng thuộc nhóm nào?",
+        options: [
+          "Hàng trước, không tròn môi.",
+          "Hàng sau, tròn môi.",
+          "Hàng trước, tròn môi.",
+          "Hàng sau, độ nâng cao."
+        ],
+        answer: 0,
+        explain: "Cả /i/, /ê/, /e/ đều phát âm với lưỡi đưa ra phía trước và môi dẹt (không tròn môi), chỉ khác nhau về độ nâng của lưỡi (độ mở miệng)."
+      },
+      {
+        id: 132, chapter: 5,
+        q: "Tiêu chí nào giúp phân biệt ba nguyên âm /i/, /ê/, /e/ trong tiếng Việt với nhau?",
+        options: [
+          "Độ nâng của lưỡi (độ mở của miệng): /i/ cao (hẹp), /ê/ trung bình (hơi hẹp), /e/ hơi thấp (hơi rộng).",
+          "Hình dáng môi (/i/ tròn môi, /e/ không tròn môi).",
+          "Chiều trước – sau của lưỡi (/i/ hàng trước, /e/ hàng sau).",
+          "Thanh điệu đi kèm với nguyên âm."
+        ],
+        answer: 0,
+        explain: "Khi phát âm lần lượt /i/ → /ê/ → /e/, miệng mở rộng dần ra (lưỡi hạ thấp dần xuống)."
+      },
+      {
+        id: 133, chapter: 5,
+        q: "Cặp nguyên âm tiếng Việt nào sau đây đều là nguyên âm hàng sau, tròn môi?",
+        options: [
+          "/i/ và /ê/.",
+          "/e/ và /a/.",
+          "/u/ và /ô/.",
+          "/ư/ và /ơ/."
+        ],
+        answer: 2,
+        explain: "Trong hệ thống nguyên âm tiếng Việt, các nguyên âm hàng sau tròn môi gồm /u/, /ô/, /o/."
+      },
+      {
+        id: 134, chapter: 5,
+        q: "Miêu tả nào sau đây chính xác cho hai nguyên âm /i/ và /ô/ trong tiếng Việt?",
+        options: [
+          "/i/: hàng trước, độ nâng cao (hẹp), không tròn môi; /ô/: hàng sau, độ nâng trung bình (hơi hẹp), tròn môi.",
+          "/i/: hàng sau, độ nâng cao (hẹp), tròn môi; /ô/: hàng trước, độ nâng thấp (rộng), không tròn môi.",
+          "/i/: hàng trước, độ nâng thấp (rộng), tròn môi; /ô/: hàng sau, độ nâng cao (hẹp), không tròn môi.",
+          "/i/ và /ô/ đều thuộc hàng trước và không tròn môi."
+        ],
+        answer: 0,
+        explain: "Nguyên âm /i/ phát âm với lưỡi đưa về phía trước, nâng cao (mở hẹp), môi dẹt (không tròn); /ô/ phát âm với lưỡi lùi về sau, độ nâng trung bình (hơi hẹp), môi chúm tròn."
+      },
+      {
+        id: 135, chapter: 5,
+        q: "Miêu tả nào sau đây CHÍNH XÁC cho nguyên âm /u/ trong tiếng Việt theo 3 tiêu chí cấu âm?",
+        options: [
+          "Hàng sau, độ nâng của lưỡi cao (hẹp), tròn môi.",
+          "Hàng trước, độ nâng của lưỡi cao (hẹp), không tròn môi.",
+          "Hàng sau, độ nâng của lưỡi thấp (rộng), không tròn môi.",
+          "Hàng trước, độ nâng trung bình, tròn môi."
+        ],
+        answer: 0,
+        explain: "/u/ là nguyên âm hàng sau (lưỡi lùi về sau), độ nâng cao (độ mở hẹp) và hai môi chúm tròn."
+      },
+      {
+        id: 136, chapter: 5,
+        q: "Miêu tả nào sau đây đúng đối với nguyên âm /o/ trong tiếng Việt?",
+        options: [
+          "Hàng sau, độ nâng hơi thấp (hơi rộng), tròn môi.",
+          "Hàng trước, độ nâng cao (hẹp), không tròn môi.",
+          "Hàng sau, độ nâng cao (hẹp), không tròn môi.",
+          "Hàng trước, độ nâng hơi thấp (hơi rộng), không tròn môi."
+        ],
+        answer: 0,
+        explain: "Trong bộ nguyên âm hàng sau tròn môi (/u/, /ô/, /o/), /o/ có độ nâng hơi thấp (miệng mở rộng hơn /ô/ và /u/)."
+      },
+
+      // --- Phần 2: Từ vựng (17 câu: 137 - 153) ---
+      {
+        id: 137, chapter: 5,
+        q: "Phát biểu nào sau đây nêu đúng khái niệm và đặc điểm của từ?",
+        options: [
+          "Từ là đơn vị nhỏ nhất có nghĩa nhưng không bao giờ có thể đứng độc lập để tạo thành câu.",
+          "Từ là đơn vị ngôn ngữ nhỏ nhất có khả năng hoạt động độc lập về mặt cú pháp, hoàn chỉnh về ngữ âm và ngữ nghĩa, có tính sẵn có và tái hiện trong lời nói.",
+          "Mọi từ trong tiếng Việt và tiếng Anh đều chỉ có một hình vị duy nhất.",
+          "Từ chỉ tồn tại khi được tách rời hoàn toàn khỏi ý nghĩa từ vựng."
+        ],
+        answer: 1,
+        explain: "Khác với hình vị (chỉ cấu tạo từ, không tự làm thành phần câu nếu là hình vị ràng buộc), từ là đơn vị nhỏ nhất độc lập về cú pháp, hoàn chỉnh về âm và nghĩa."
+      },
+      {
+        id: 138, chapter: 5,
+        q: "Đặc điểm \"tính sẵn có và tính tái hiện\" của từ có nghĩa là gì?",
+        options: [
+          "Từ tồn tại sẵn trong hệ thống từ vựng cộng đồng; khi nói viết con người huy động lại để sử dụng chứ không phải sáng tạo mới từng từ ở mọi phát ngôn (khác với câu thường được tạo mới trong lời nói).",
+          "Mỗi lần nói người ta phải tự bịa ra hàng loạt từ hoàn toàn mới chưa từng có.",
+          "Từ chỉ xuất hiện một lần duy nhất trong lịch sử rồi biến mất.",
+          "Câu luôn có tính sẵn có cố định hơn từ."
+        ],
+        answer: 0,
+        explain: "Từ được lưu giữ sẵn trong trí nhớ cộng đồng và tái hiện lại trong lời nói; còn câu là sản phẩm kết hợp tự do theo tình huống giao tiếp."
+      },
+      {
+        id: 139, chapter: 5,
+        q: "Vì sao hình vị được gọi là đơn vị có nghĩa nhỏ nhất nhưng KHÔNG phải mọi hình vị đều là từ?",
+        options: [
+          "Vì hình vị không bao giờ mang bất kỳ ý nghĩa nào.",
+          "Vì nhiều hình vị là hình vị ràng buộc (như un-, -ness, -s trong tiếng Anh hay bất-, -hóa trong Hán Việt) không thể đứng độc lập hoạt động cú pháp như một từ.",
+          "Vì hình vị luôn dài hơn câu.",
+          "Vì hình vị chỉ nằm trong phần ngữ âm chứ không liên quan tới từ vựng."
+        ],
+        answer: 1,
+        explain: "Chỉ hình vị tự do mới có khả năng đứng một mình làm thành từ đơn; hình vị phụ tố ràng buộc bắt buộc phải kết hợp với chính tố mới tạo thành từ."
+      },
+      {
+        id: 140, chapter: 5,
+        q: "Phân biệt nào sau đây đúng giữa hình vị tự do và hình vị chính tố?",
+        options: [
+          "Hình vị tự do luôn có thể đứng độc lập như một từ hoàn chỉnh (VD: book, nhà); hình vị chính tố là hình vị mang ý nghĩa từ vựng cốt lõi của từ (có thể đứng tự do hoặc gắn kết bắt buộc với phụ tố/biến tố).",
+          "Hình vị tự do là phụ tố không mang nghĩa; hình vị chính tố chỉ xuất hiện trong hư từ.",
+          "Hình vị chính tố không bao giờ mang ý nghĩa từ vựng.",
+          "Hình vị tự do và hình vị phụ tố là hai khái niệm hoàn toàn đồng nhất."
+        ],
+        answer: 0,
+        explain: "Tiêu chí của hình vị tự do là khả năng đứng độc lập làm từ (đối lập hình vị ràng buộc); tiêu chí của chính tố là mang nghĩa từ vựng cơ bản (đối lập phụ tố)."
+      },
+      {
+        id: 141, chapter: 5,
+        q: "Trong tập hợp các hình vị tiếng Anh: happy, un-, -ness, teach, -er, những hình vị nào là HÌNH VỊ TỰ DO?",
+        options: [
+          "un- và -ness.",
+          "-er và -ness.",
+          "happy và teach.",
+          "Cả 5 hình vị đều là hình vị ràng buộc."
+        ],
+        answer: 2,
+        explain: "happy và teach có thể đứng một mình làm thành một từ độc lập hoàn chỉnh nên là hình vị tự do; un-, -ness, -er chỉ tồn tại khi gắn vào chính tố nên là hình vị ràng buộc (phụ tố)."
+      },
+      {
+        id: 142, chapter: 5,
+        q: "Xét từ ghép tiếng Việt \"xe đạp\": từ này gồm mấy hình vị và chúng thuộc loại nào?",
+        options: [
+          "1 hình vị tự do.",
+          "2 hình vị tự do (xe và đạp đều có thể đứng độc lập như một từ).",
+          "1 hình vị chính tố và 1 phụ tố ràng buộc.",
+          "3 hình vị."
+        ],
+        answer: 1,
+        explain: "Cả \"xe\" và \"đạp\" đều mang nghĩa từ vựng rõ ràng và có thể đứng độc lập thành từ đơn trong tiếng Việt."
+      },
+      {
+        id: 143, chapter: 5,
+        q: "Sự khác nhau cơ bản giữa ý nghĩa từ vựng và ý nghĩa ngữ pháp là gì?",
+        options: [
+          "Ý nghĩa từ vựng chỉ có ở các phụ tố; ý nghĩa ngữ pháp chỉ có ở danh từ.",
+          "Ý nghĩa từ vựng là nghĩa riêng biệt gắn với từng từ cụ thể để phản ánh sự vật, hoạt động, tính chất; ý nghĩa ngữ pháp là nghĩa chung, khái quát cho hàng loạt đơn vị (như số nhiều, thì, ngôi, quan hệ cú pháp).",
+          "Ý nghĩa ngữ pháp không bao giờ có hình thức thể hiện vật chất.",
+          "Ý nghĩa từ vựng và ý nghĩa ngữ pháp đều chỉ do trật tự từ quy định."
+        ],
+        answer: 1,
+        explain: "Ý nghĩa từ vựng có tính riêng biệt của từng từ, còn ý nghĩa ngữ pháp có tính khái quát cao, lặp lại ở hàng loạt từ/cấu trúc và được biểu hiện bằng các phương thức ngữ pháp."
+      },
+      {
+        id: 144, chapter: 5,
+        q: "Trong dạng thức tiếng Anh \"walks\" (trong \"She walks\"), ý nghĩa từ vựng và ý nghĩa ngữ pháp phân bố như thế nào?",
+        options: [
+          "walk mang ý nghĩa từ vựng (hoạt động đi bộ); hậu tố -s mang ý nghĩa ngữ pháp (ngôi 3, số ít, thì hiện tại đơn).",
+          "walk mang ý nghĩa ngữ pháp; -s mang ý nghĩa từ vựng chỉ bước chân.",
+          "Cả walk và -s đều chỉ mang ý nghĩa từ vựng.",
+          "walks không có ý nghĩa ngữ pháp."
+        ],
+        answer: 0,
+        explain: "Chính tố (walk) biểu thị ý nghĩa từ vựng cá thể, còn biến tố (-s) biểu thị ý nghĩa ngữ pháp chung cho cả lớp động từ chia ở ngôi 3 số ít."
+      },
+      {
+        id: 145, chapter: 5,
+        q: "Trong hai câu: \"Anh ấy là cánh tay phải của giám đốc\" và \"Cánh tay của cậu bé bị gãy\", từ \"cánh tay\" minh họa cho hiện tượng gì, và khác với từ đồng âm ở điểm nào?",
+        options: [
+          "Hiện tượng từ đa nghĩa (các nghĩa có liên hệ phái sinh từ nghĩa gốc), khác với từ đồng âm (các nghĩa hoàn toàn tách rời, ngẫu nhiên trùng vỏ âm thanh).",
+          "Hiện tượng từ đồng âm ngẫu nhiên, các nghĩa không có mối liên hệ nào.",
+          "Hiện tượng từ trái nghĩa trong cùng trường từ vựng.",
+          "Hiện tượng biến đổi hình thái ngữ pháp của từ."
+        ],
+        answer: 0,
+        explain: "Nghĩa chuyển của \"cánh tay\" (người trợ lực đắc lực) phái sinh từ nghĩa gốc (bộ phận cơ thể) thông qua chuyển nghĩa ẩn dụ nên là từ đa nghĩa."
+      },
+      {
+        id: 146, chapter: 5,
+        q: "Cặp ví dụ nào dưới đây là hiện tượng TỪ ĐỒNG ÂM (chứ KHÔNG phải từ đa nghĩa)?",
+        options: [
+          "\"chân\" (bộ phận cơ thể người) – \"chân núi\" (phần dưới cùng của núi).",
+          "\"mũi\" (bộ phận trên mặt) – \"mũi dao\" (đầu nhọn của con dao).",
+          "\"đường\" (lối đi lại) – \"đường\" (chất kết tinh có vị ngọt).",
+          "\"cổ\" (bộ phận nối đầu với thân) – \"cổ chai\" (phần thắt nhỏ của chai)."
+        ],
+        answer: 2,
+        explain: "\"đường\" (giao thông) và \"đường\" (gia vị ngọt) có hai nghĩa hoàn toàn độc lập, không xuất phát từ một nghĩa gốc chung mà ngẫu nhiên trùng vỏ âm thanh; 3 cặp còn lại là từ đa nghĩa chuyển theo ẩn dụ."
+      },
+      {
+        id: 147, chapter: 5,
+        q: "Trong câu \"Cả lớp vỗ tay hoan hô\", từ \"lớp\" (vốn chỉ không gian phòng học) được dùng để chỉ tập thể học sinh đang học trong phòng đó. Nghĩa chuyển này được hình thành theo phương thức nào?",
+        options: [
+          "Phương thức hoán dụ (dựa trên quan hệ gắn bó gần gũi: vật chứa – vật bị chứa).",
+          "Phương thức ẩn dụ (dựa trên sự giống nhau về hình thức).",
+          "Hiện tượng từ đồng âm ngẫu nhiên.",
+          "Phương thức ghép đẳng lập."
+        ],
+        answer: 0,
+        explain: "Hoán dụ là chuyển tên gọi dựa trên mối liên hệ logic gần gũi khách quan (phòng lớp – học sinh trong lớp), khác với ẩn dụ dựa vào nét tương đồng."
+      },
+      {
+        id: 148, chapter: 5,
+        q: "Trong câu \"Chân núi chìm trong sương mù\", nghĩa của từ \"chân\" (vốn chỉ bộ phận dưới cùng của cơ thể người/động vật) được chuyển sang chỉ phần dưới cùng tiếp giáp mặt đất của núi theo phương thức nào?",
+        options: [
+          "Phương thức ẩn dụ (dựa trên sự tương đồng về vị trí chức năng).",
+          "Phương thức hoán dụ.",
+          "Hiện tượng từ đồng âm.",
+          "Hiện tượng từ trái nghĩa."
+        ],
+        answer: 0,
+        explain: "Ẩn dụ chuyển tên gọi dựa trên nét tương đồng (cùng là bộ phận nằm ở dưới cùng nâng đỡ toàn bộ vật thể)."
+      },
+      {
+        id: 149, chapter: 5,
+        q: "Nhóm từ nào dưới đây thuộc lớp từ nghề nghiệp?",
+        options: [
+          "cha, mẹ, ông, bà, ăn, ngủ, đi, đứng.",
+          "bào, đục, mộng, xà gồ, cưa lọng (trong nghề mộc).",
+          "bố, tía, thầy, u, mạ, bầm (gọi cha mẹ ở các vùng miền).",
+          "và, nhưng, hoặc, vì, nên, tuy (quan hệ từ)."
+        ],
+        answer: 1,
+        explain: "Từ nghề nghiệp là lớp từ biểu thị công cụ, thao tác, sản phẩm chuyên môn, được sử dụng phổ biến trong một nghề nghiệp nhất định."
+      },
+      {
+        id: 150, chapter: 5,
+        q: "Phân biệt đúng giữa TỪ NGHỀ NGHIỆP với TỪ TOÀN DÂN và TIẾNG LÓNG (biệt ngữ xã hội):",
+        options: [
+          "Từ nghề nghiệp chỉ những công cụ, thao tác, sản phẩm thuộc một ngành nghề lao động chuyên biệt và dùng công khai trong nghề; khác với từ toàn dân dùng chung mọi tầng lớp và tiếng lóng thường mang tính bí mật nhóm kín.",
+          "Từ nghề nghiệp hoàn toàn không được phép dùng trong giao tiếp nghề nghiệp.",
+          "Từ nghề nghiệp chính là các từ cổ đã chết từ hàng nghìn năm trước.",
+          "Từ toàn dân chỉ do công nhân một nhà máy sử dụng."
+        ],
+        answer: 0,
+        explain: "Từ nghề nghiệp (nghề mộc, dệt, chài lưới, rèn, y khoa...) có phạm vi sử dụng gắn với chuyên môn lao động sản xuất, bổ sung làm giàu cho vốn từ toàn dân."
+      },
+      {
+        id: 151, chapter: 5,
+        q: "Hiện tượng nào dưới đây minh họa sự biến đổi hình thức từ để biểu thị ý nghĩa ngữ pháp hoặc cấu tạo từ mới?",
+        options: [
+          "foot → feet; sing → sang; walk → walked (tiếng Anh).",
+          "nhà → cửa; bàn → ghế (tiếng Việt).",
+          "đọc sách → sách đọc (thay đổi trật tự từ trong tiếng Việt).",
+          "mua → bán; cao → thấp (các cặp từ trái nghĩa)."
+        ],
+        answer: 0,
+        explain: "foot → feet, sing → sang (biến tố bên trong căn tố) và walk → walked (thêm phụ tố) là những hiện tượng biến đổi trực tiếp hình thức vỏ âm thanh của từ."
+      },
+      {
+        id: 152, chapter: 5,
+        q: "Quan sát bốn biến đổi trong tiếng Anh: (1) happy → unhappy; (2) foot → feet; (3) teach → teacher; (4) read → reading. Cặp nào biến đổi bằng tiền tố và cặp nào biến đổi nguyên âm bên trong?",
+        options: [
+          "(1) thêm tiền tố un-; (2) biến đổi nguyên âm bên trong (oo → ee).",
+          "(3) thêm tiền tố; (4) biến đổi nguyên âm bên trong.",
+          "(1) biến đổi nguyên âm bên trong; (2) thêm hậu tố.",
+          "Cả bốn trường hợp đều dùng phương thức láy."
+        ],
+        answer: 0,
+        explain: "un- gắn trước happy là tiền tố; foot → feet luân phiên nguyên âm trong lòng chính tố; -er và -ing là hậu tố."
+      },
+      {
+        id: 153, chapter: 5,
+        q: "Hiện tượng từ tiếng Anh 'record (danh từ: bản ghi) chuyển trọng âm thành re'cord (động từ: ghi âm) thuộc hiện tượng nào?",
+        options: [
+          "Biến đổi hình thức siêu đoạn tính (vị trí trọng âm) để phân biệt từ loại và nghĩa.",
+          "Thay thế hoàn toàn chính tố bằng từ khác.",
+          "Láy lại âm tiết đầu tiên.",
+          "Sử dụng hư từ đi trước danh từ."
+        ],
+        answer: 0,
+        explain: "Cùng chuỗi âm tố giống nhau nhưng dịch chuyển trọng âm (từ âm tiết 1 sang âm tiết 2) tạo ra sự đối lập về hình thức từ loại."
+      },
+
+      // --- Phần 3: Ngữ pháp (17 câu: 154 - 170) ---
+      {
+        id: 154, chapter: 5,
+        q: "Đặc điểm nào sau đây KHÔNG phải của ý nghĩa ngữ pháp?",
+        options: [
+          "Có tính khái quát cao, chung cho hàng loạt từ và cấu trúc câu.",
+          "Luôn tồn tại trong sự đối lập có tính hệ thống (như số ít / số nhiều; quá khứ / hiện tại).",
+          "Chỉ gắn riêng với duy nhất một sự vật cụ thể ngoài thực tế như tên riêng.",
+          "Luôn được biểu hiện thông qua một hình thức/phương thức ngữ pháp nhất định."
+        ],
+        answer: 2,
+        explain: "Ý nghĩa cá thể gọi tên sự vật riêng lẻ là ý nghĩa từ vựng; ý nghĩa ngữ pháp mang tính chung, trừu tượng và hệ thống."
+      },
+      {
+        id: 155, chapter: 5,
+        q: "Trong ngữ pháp học, phạm trù ngữ pháp được hiểu là gì?",
+        options: [
+          "Là một từ đơn lẻ bất kỳ đứng ở đầu câu.",
+          "Là thể thống nhất của những ý nghĩa ngữ pháp đối lập nhau được biểu hiện bằng những hình thức ngữ pháp đối lập tương ứng (ví dụ: phạm trù số gồm số ít và số nhiều).",
+          "Là tập hợp các từ thuộc cùng một nghề nghiệp chuyên môn.",
+          "Là cách viết hoa chữ cái đầu câu trong văn bản."
+        ],
+        answer: 1,
+        explain: "Phạm trù ngữ pháp đòi hỏi sự đối lập song song giữa hai mặt: ý nghĩa ngữ pháp đối lập và hình thức ngữ pháp đối lập (như số ít Ø vs số nhiều -s)."
+      },
+      {
+        id: 156, chapter: 5,
+        q: "Ví dụ nào sau đây thể hiện đúng một PHẠM TRÙ NGỮ PHÁP trong tiếng Anh hoặc tiếng Nga?",
+        options: [
+          "Phạm trù Số của danh từ (đối lập ý nghĩa số ít / số nhiều qua hình thức Ø / -s hoặc biến tố tương ứng).",
+          "Phạm trù Màu sắc (xanh, đỏ, tím, vàng).",
+          "Phạm trù Nghề nghiệp (thợ mộc, thợ rèn, bác sĩ).",
+          "Nhóm các từ tượng thanh."
+        ],
+        answer: 0,
+        explain: "Màu sắc hay nghề nghiệp là trường nghĩa từ vựng; Số, Thì, Giống, Cách, Ngôi, Thể, Thức mới là các phạm trù ngữ pháp."
+      },
+      {
+        id: 157, chapter: 5,
+        q: "Nhận định nào sau đây đúng về đặc điểm của thực từ và hư từ?",
+        options: [
+          "Thực từ không có ý nghĩa từ vựng chân thực và không thể làm thành phần chính của câu.",
+          "Hư từ có thể đứng độc lập gọi tên sự vật cụ thể và làm chủ ngữ chính trong câu.",
+          "Thực từ mang ý nghĩa từ vựng chân thực, gọi tên sự vật/hoạt động/tính chất và làm thành phần chính của câu hoặc trung tâm cụm từ; hư từ mang ý nghĩa ngữ pháp, dùng để nối kết hoặc bổ trợ cho thực từ.",
+          "Tiếng Việt chỉ có thực từ, không có hư từ."
+        ],
+        answer: 2,
+        explain: "Thực từ (danh, động, tính, số, đại từ...) gọi tên sự vật/thuộc tính và làm nòng cốt câu; hư từ (quan hệ từ, phó từ, trợ từ...) chuyên biểu thị ý nghĩa ngữ pháp."
+      },
+      {
+        id: 158, chapter: 5,
+        q: "Dãy từ nào sau đây trong tiếng Việt đều là THỰC TỪ?",
+        options: [
+          "học sinh, chạy, xanh biếc, chúng tôi, ba.",
+          "đã, đang, sẽ, rất, hơi, lắm.",
+          "và, nhưng, hoặc, vì, nên, tuy.",
+          "của, bằng, với, về, cho, để."
+        ],
+        answer: 0,
+        explain: "học sinh (danh từ), chạy (động từ), xanh biếc (tính từ), chúng tôi (đại từ), ba (số từ) đều là thực từ; ba dãy còn lại là phó từ và quan hệ từ (hư từ)."
+      },
+      {
+        id: 159, chapter: 5,
+        q: "Trong câu tiếng Việt \"Những bông hoa này rất đẹp nhưng chóng tàn\", những từ nào thuộc nhóm HƯ TỪ?",
+        options: [
+          "bông, hoa, đẹp, tàn.",
+          "những, rất, nhưng.",
+          "hoa, này, chóng.",
+          "những, bông, hoa, rất."
+        ],
+        answer: 1,
+        explain: "\"những\" (phó từ chỉ số nhiều), \"rất\" (phó từ chỉ mức độ), \"nhưng\" (quan hệ từ/liên từ chỉ quan hệ đối lập) là các hư từ chuyên biểu thị ý nghĩa ngữ pháp."
+      },
+      {
+        id: 160, chapter: 5,
+        q: "Vì sao hư từ không thể đứng độc lập làm thành phần chính (chủ ngữ, vị ngữ) hoặc làm trung tâm cụm từ trong câu?",
+        options: [
+          "Vì hư từ không có ý nghĩa từ vựng chân thực (không gọi tên sự vật, hoạt động, tính chất) mà chỉ biểu thị ý nghĩa ngữ pháp phụ trợ hoặc quan hệ.",
+          "Vì hư từ luôn có ít nhất 4 âm tiết trở lên.",
+          "Vì hư từ không xuất hiện trong văn nói.",
+          "Vì hư từ chỉ đứng ở cuối đoạn văn."
+        ],
+        answer: 0,
+        explain: "Chức năng của hư từ là làm công cụ ngữ pháp (kết nối, chỉ thời, mức độ, số lượng, tình thái...) cho các thực từ trong câu."
+      },
+      {
+        id: 161, chapter: 5,
+        q: "Trong từ tiếng Anh \"unbelievable\" (un- + believe + -able), thành phần nào là CHÍNH TỐ (căn tố)?",
+        options: [
+          "un-",
+          "believe",
+          "-able",
+          "Cả un- và -able đều là chính tố."
+        ],
+        answer: 1,
+        explain: "Chính tố là thành phần mang ý nghĩa từ vựng cốt lõi của từ (believe), còn un- là tiền tố và -able là hậu tố."
+      },
+      {
+        id: 162, chapter: 5,
+        q: "Vai trò của chính tố đối với các phương thức ngữ pháp (phụ tố, biến tố bên trong, láy, thay chính tố) là gì?",
+        options: [
+          "Chính tố là thành phần cốt lõi mang ý nghĩa từ vựng cơ bản, làm điểm tựa trung tâm để các phương thức ngữ pháp tác động vào nhằm biểu thị ý nghĩa ngữ pháp mới.",
+          "Chính tố luôn bị xóa bỏ khi thêm bất kỳ phụ tố nào.",
+          "Chính tố chỉ mang ý nghĩa ngữ pháp phụ trợ.",
+          "Chính tố không tồn tại trong các ngôn ngữ Ấn – Âu."
+        ],
+        answer: 0,
+        explain: "Chính tố giữ phần nghĩa gốc, còn các phương thức ngữ pháp thêm phụ tố, biến đổi âm bên trong, láy hay thay thế chính tố để chuyển tải ý nghĩa ngữ pháp."
+      },
+      {
+        id: 163, chapter: 5,
+        q: "Cho các ví dụ sau:\n(1) go – went; good – better – best (tiếng Anh)\n(2) 'import (danh từ) – im'port (động từ) (tiếng Anh)\n(3) xanh – xanh xanh; nhà – nhà nhà (tiếng Việt) hoặc orang – orang-orang (tiếng Indonesia)\nBa ví dụ trên lần lượt minh họa cho những phương thức ngữ pháp nào?",
+        options: [
+          "(1) Phương thức phụ tố; (2) Phương thức trật tự từ; (3) Phương thức hư từ.",
+          "(1) Phương thức thay chính tố; (2) Phương thức trọng âm; (3) Phương thức láy (lặp).",
+          "(1) Phương thức láy; (2) Phương thức thay chính tố; (3) Phương thức trọng âm.",
+          "(1) Phương thức trọng âm; (2) Phương thức láy; (3) Phương thức thay chính tố."
+        ],
+        answer: 1,
+        explain: "(1) Thay đổi hoàn toàn vỏ âm thanh chính tố (thay chính tố); (2) Chuyển vị trí trọng âm phân biệt từ loại (trọng âm); (3) Lặp lại chính tố (láy)."
+      },
+      {
+        id: 164, chapter: 5,
+        q: "Phương thức láy (lặp) trong tiếng Việt (như người người, nhà nhà, ngày ngày; xanh xanh, đo đỏ) thường biểu thị ý nghĩa gì?",
+        options: [
+          "Biểu thị số nhiều phân phối/lặp lại (ở danh từ) hoặc sắc thái giảm nhẹ/mức độ (ở tính từ).",
+          "Biểu thị thì tương lai hoàn thành.",
+          "Biểu thị quan hệ sở hữu giữa hai danh từ.",
+          "Chuyển từ danh từ thành quan hệ từ."
+        ],
+        answer: 0,
+        explain: "Lặp lại danh từ (nhà nhà, ngày ngày) mang ý nghĩa tổng thể/số nhiều liên tiếp; láy tính từ (xanh xanh, đo đỏ) thường giảm nhẹ mức độ tính chất."
+      },
+      {
+        id: 165, chapter: 5,
+        q: "Cặp ví dụ tiếng Anh 'present (danh từ: món quà) – pre'sent (động từ: trao tặng) và tiếng Nga ру́ки (số nhiều chủ cách) – руки́ (số ít sinh cách) minh họa cho phương thức ngữ pháp nào?",
+        options: [
+          "Phương thức trọng âm.",
+          "Phương thức láy.",
+          "Phương thức thay chính tố.",
+          "Phương thức hư từ."
+        ],
+        answer: 0,
+        explain: "Sự dịch chuyển vị trí trọng âm giữa các âm tiết đóng vai trò khu biệt từ loại hoặc phạm trù cách/số."
+      },
+      {
+        id: 166, chapter: 5,
+        q: "Cặp biến đổi nào dưới đây minh họa cho PHƯƠNG THỨC THAY CHÍNH TỐ (thay đổi hoàn toàn vỏ âm thanh của căn tố)?",
+        options: [
+          "be → am / is / was (tiếng Anh); человек → люди (tiếng Nga).",
+          "book → books; teacher → teachers.",
+          "man → men; foot → feet.",
+          "nhà → nhà nhà; xanh → xanh xanh."
+        ],
+        answer: 0,
+        explain: "be/am/is/was hay người (человек) / những người (люди) thay bằng căn tố có vỏ âm thanh khác hẳn nhau; book/books là phụ tố; man/men là biến tố bên trong."
+      },
+      {
+        id: 167, chapter: 5,
+        q: "Cặp biến đổi nào dưới đây minh họa cho PHƯƠNG THỨC BIẾN TỐ BÊN TRONG (luân phiên âm vị trong lòng chính tố) để biểu thị ý nghĩa ngữ pháp?",
+        options: [
+          "book → books; work → worked.",
+          "man → men; tooth → teeth; sing → sang.",
+          "tôi đọc sách → sách tôi đọc.",
+          "go → went; bad → worse."
+        ],
+        answer: 1,
+        explain: "man/men, tooth/teeth, sing/sang giữ khung chính tố và biến đổi nguyên âm bên trong; book/books là phụ tố; go/went và bad/worse là thay chính tố hoàn toàn."
+      },
+      {
+        id: 168, chapter: 5,
+        q: "Cho các từ sau: teachers (tiếng Anh), unfriendly (tiếng Anh), máy bay (tiếng Việt), xà phòng (tiếng Việt). Số lượng hình vị của bốn từ trên lần lượt là:",
+        options: [
+          "3 – 3 – 2 – 1.",
+          "2 – 2 – 2 – 2.",
+          "3 – 2 – 1 – 2.",
+          "2 – 3 – 2 – 2."
+        ],
+        answer: 0,
+        explain: "teachers = teach + -er + -s (3); unfriendly = un- + friend + -ly (3); máy bay = máy + bay (2); xà phòng là từ đơn đa tiết vay mượn, tách riêng không có nghĩa nên chỉ có 1 hình vị."
+      },
+      {
+        id: 169, chapter: 5,
+        q: "Xác định cấu tạo và số lượng hình vị của từ \"unfaithfulness\" (tiếng Anh) và từ \"cà phê\" (tiếng Việt):",
+        options: [
+          "unfaithfulness có 3 hình vị; cà phê có 2 hình vị.",
+          "unfaithfulness có 4 hình vị (un- + faith + -ful + -ness); cà phê có 1 hình vị (từ đơn đa tiết vay mượn).",
+          "unfaithfulness có 2 hình vị; cà phê có 1 hình vị.",
+          "Cả hai từ đều có 2 hình vị."
+        ],
+        answer: 1,
+        explain: "unfaithfulness gồm tiền tố un- + chính tố faith + hậu tố -ful + hậu tố -ness = 4 hình vị; còn cà phê tuy có 2 âm tiết nhưng tách rời \"cà\" và \"phê\" không mang nghĩa cấu tạo nên chỉ là 1 hình vị."
+      },
+      {
+        id: 170, chapter: 5,
+        q: "Xác định số lượng hình vị của ba từ tiếng Anh sau: books, international, disagreements:",
+        options: [
+          "2 – 3 – 4.",
+          "1 – 2 – 3.",
+          "2 – 2 – 3.",
+          "3 – 3 – 5."
+        ],
+        answer: 0,
+        explain: "books = book + -s (2); international = inter- + nation + -al (3); disagreements = dis- + agree + -ment + -s (4)."
+      },
+
+      // ==================== CHƯƠNG 6 (30 câu: 171 - 200) ====================
+      {
+        id: 171, chapter: 6,
+        q: "Khái niệm nào sau đây định nghĩa chính xác về chữ viết?",
+        options: [
+          "Chữ viết là toàn bộ những tiếng nói tự nhiên phát ra qua dây thanh của con người.",
+          "Chữ viết là hệ thống ký hiệu thị giác (đồ họa) có tính quy ước xã hội dùng để ghi lại ngôn ngữ âm thanh.",
+          "Chữ viết là hệ thống ký hiệu sinh học được truyền qua gen di truyền.",
+          "Chữ viết chỉ bao gồm các bức tranh vẽ mô phỏng trực tiếp sự vật."
+        ],
+        answer: 1,
+        explain: "Chữ viết sử dụng các ký hiệu nhìn thấy được (nét chữ, ký tự đồ họa) theo quy ước xã hội nhằm cố định ngôn ngữ nói."
+      },
+      {
+        id: 172, chapter: 6,
+        q: "Vai trò xã hội quan trọng nhất của chữ viết là gì?",
+        options: [
+          "Thay thế hoàn toàn lời nói âm thanh trong mọi tình huống giao tiếp hằng ngày.",
+          "Khắc phục giới hạn về không gian và thời gian của ngôn ngữ nói, giúp ghi chép, lưu giữ và truyền bá tri thức qua nhiều thế hệ.",
+          "Biến ngôn ngữ thành một hệ thống không mang tính quy ước xã hội.",
+          "Xóa bỏ hoàn toàn sự khác biệt ngữ pháp giữa các dân tộc."
+        ],
+        answer: 1,
+        explain: "Lời nói âm thanh bị hạn chế về khoảng cách và dễ tan biến theo thời gian; chữ viết giúp lưu giữ và truyền tải thông tin xuyên không gian – thời gian."
+      },
+      {
+        id: 173, chapter: 6,
+        q: "Nếu nhân loại chỉ có ngôn ngữ nói mà hoàn toàn không có chữ viết, hạn chế lớn nhất sẽ là gì?",
+        options: [
+          "Con người không thể phát âm bất kỳ nguyên âm nào.",
+          "Thông tin chỉ truyền được trong tầm nghe trực tiếp và dễ mai một, thất truyền theo thời gian; khó tích lũy tri thức khoa học – lịch sử chính xác.",
+          "Tư duy con người hoàn toàn ngừng hoạt động.",
+          "Các bộ lạc không thể giao tiếp mặt đối mặt với nhau."
+        ],
+        answer: 1,
+        explain: "Ngôn ngữ nói tan biến ngay sau khi phát âm nếu không có phương tiện ghi lại; chữ viết giải phóng tri thức khỏi giới hạn không gian và thời gian."
+      },
+      {
+        id: 174, chapter: 6,
+        q: "Mối quan hệ giữa ngôn ngữ nói và chữ viết được xác định như thế nào?",
+        options: [
+          "Chữ viết ra đời trước ngôn ngữ nói và quyết định quy luật phát triển của âm thanh.",
+          "Ngôn ngữ nói ra đời trước và là cơ sở; chữ viết ra đời sau để ghi lại ngôn ngữ nói, có tính độc lập tương đối và tác động trở lại chuẩn hóa ngôn ngữ nói.",
+          "Ngôn ngữ nói và chữ viết ra đời cùng một thời điểm và biến đổi hoàn toàn đồng bộ với nhau.",
+          "Một dân tộc chưa có chữ viết thì cũng không có ngôn ngữ nói."
+        ],
+        answer: 1,
+        explain: "Ngôn ngữ nói là cái có trước và làm cơ sở; chữ viết xuất hiện sau để ghi lại lời nói nhưng cũng tác động trở lại giúp chuẩn hóa ngôn ngữ toàn dân."
+      },
+      {
+        id: 175, chapter: 6,
+        q: "Vì sao ngôn ngữ nói được coi là cái có trước (cơ sở), còn chữ viết là công cụ thứ sinh?",
+        options: [
+          "Vì loài người biết nói trước khi có chữ viết hàng vạn năm, trẻ em biết nói trước khi học chữ và nhiều cộng đồng chưa có chữ viết vẫn giao tiếp bình thường bằng lời nói.",
+          "Vì chữ viết không thể truyền tải được thông tin chính xác.",
+          "Vì chỉ có người lớn mới dùng ngôn ngữ nói.",
+          "Vì chữ viết do động vật sáng tạo trước."
+        ],
+        answer: 0,
+        explain: "Mọi ngôn ngữ tự nhiên đều tồn tại trước hết bằng âm thanh; chữ viết là hệ thống ký hiệu bậc hai ra đời để ghi lại ngôn ngữ nói."
+      },
+      {
+        id: 176, chapter: 6,
+        q: "Tác động tích cực của chữ viết trở lại đối với ngôn ngữ nói thể hiện rõ nhất ở điểm nào?",
+        options: [
+          "Giúp cố định chuẩn mực từ vựng, chính tả, ngữ pháp và thúc đẩy chuẩn hóa cách phát âm toàn dân qua sách báo, giáo dục.",
+          "Làm mất hết thanh điệu của tiếng Việt.",
+          "Ép buộc mọi người không được nói chuyện trực tiếp nữa.",
+          "Xóa bỏ toàn bộ các từ vựng cổ trong văn học."
+        ],
+        answer: 0,
+        explain: "Chữ viết và văn bản chuẩn mực đóng vai trò cột trụ giữ gìn sự trong sáng, thống nhất và chuẩn hóa ngôn ngữ dân tộc."
+      },
+      {
+        id: 177, chapter: 6,
+        q: "Vì sao chữ viết thường dẫn đến hiện tượng \"viết một đằng, đọc một nẻo\" trong một số ngôn ngữ (như tiếng Anh, tiếng Pháp)?",
+        options: [
+          "Vì chữ viết có tính bảo thủ, biến đổi chậm hơn rất nhiều so với sự biến đổi liên tục của ngữ âm lời nói.",
+          "Vì chữ viết của các ngôn ngữ đó hoàn toàn không ghi âm thanh.",
+          "Vì mỗi người dân tự ý thay đổi cách đánh vần hằng tuần.",
+          "Vì tiếng Anh và tiếng Pháp là ngôn ngữ thuộc loại hình đơn lập."
+        ],
+        answer: 0,
+        explain: "Chữ viết có tính độc lập tương đối và bảo thủ hơn ngôn ngữ nói: khi cách phát âm lịch sử đã thay đổi qua nhiều thế kỷ mà chính tả vẫn giữ nguyên hình thức cũ thì sẽ phát sinh độ lệch giữa viết và đọc."
+      },
+      {
+        id: 178, chapter: 6,
+        q: "Chữ viết được coi là một hệ thống ký hiệu có tính quy ước xã hội vì sao?",
+        options: [
+          "Hình dáng con chữ do tự nhiên quy định bắt buộc dựa trên cấu tạo thanh hầu.",
+          "Mối quan hệ giữa hình nét chữ viết với âm thanh hay ý nghĩa do cộng đồng xã hội quy ước, chấp nhận và truyền dạy thống nhất.",
+          "Mỗi cá nhân có thể tự do thay đổi quy tắc chính tả mà cả cộng đồng phải tuân theo ngay.",
+          "Chỉ chữ viết tượng hình mới có tính quy ước, chữ cái Latinh không có tính quy ước."
+        ],
+        answer: 1,
+        explain: "Dù là chữ ghi ý hay chữ ghi âm, giá trị biểu thị của con chữ chỉ có hiệu lực khi được xã hội quy ước và sử dụng thống nhất."
+      },
+      {
+        id: 179, chapter: 6,
+        q: "Việc một dân tộc trong lịch sử có thể chuyển đổi hệ thống chữ viết (chẳng hạn tiếng Thổ Nhĩ Kỳ chuyển từ chữ Ả Rập sang bảng chữ cái Latinh) cho thấy tính chất gì của chữ viết?",
+        options: [
+          "Chữ viết mang tính quy ước xã hội và tính lịch sử, không gắn kết tất yếu vĩnh viễn với một thứ tiếng cụ thể.",
+          "Khi đổi chữ viết thì tiếng nói của dân tộc đó cũng biến mất hoàn toàn.",
+          "Chữ viết là hiện tượng sinh học di truyền theo chủng tộc.",
+          "Mọi ngôn ngữ chỉ được phép sử dụng duy nhất một kiểu chữ viết từ thuở sơ khai."
+        ],
+        answer: 0,
+        explain: "Vì mối liên hệ giữa chữ viết và tiếng nói mang tính quy ước xã hội, cộng đồng có thể cải cách hoặc thay đổi hệ thống chữ viết để thuận tiện hơn."
+      },
+      {
+        id: 180, chapter: 6,
+        q: "Dãy ví dụ nào sau đây sắp xếp đúng theo thứ tự ba loại hình chữ viết: Chữ ghi ý – Chữ ghi âm tiết – Chữ ghi âm tố?",
+        options: [
+          "Chữ Hán – Chữ Kana (Nhật Bản) – Chữ Quốc ngữ (Việt Nam) / chữ Latinh.",
+          "Chữ Quốc ngữ – Chữ Hán – Chữ Kana (Nhật Bản).",
+          "Chữ Kana (Nhật Bản) – Chữ Quốc ngữ – Chữ Hán.",
+          "Chữ Anh – Chữ Pháp – Chữ Nga."
+        ],
+        answer: 0,
+        explain: "Chữ Hán biểu thị ý nghĩa của từ/hình vị (ghi ý); chữ Kana Nhật ghi từng âm tiết (ghi âm tiết); chữ Quốc ngữ/Latinh ghi từng âm tố/âm vị (ghi âm tố)."
+      },
+      {
+        id: 181, chapter: 6,
+        q: "Đặc điểm cốt lõi của loại hình CHỮ GHI Ý (biểu ý) là gì?",
+        options: [
+          "Mỗi ký hiệu trực tiếp biểu thị một âm vị phụ âm hoặc nguyên âm.",
+          "Mỗi ký hiệu (con chữ) gắn trực tiếp với ý nghĩa của một từ hoặc một hình vị, không trực tiếp phân tách theo từng âm vị cấu tạo nên từ.",
+          "Toàn bộ chữ viết chỉ dùng đúng 24 ký tự cơ bản.",
+          "Chữ ghi ý chỉ biểu đạt được các âm tiết có thanh điệu."
+        ],
+        answer: 1,
+        explain: "Chữ ghi ý (như chữ Hán) gắn con chữ trực tiếp với nội dung ngữ nghĩa (từ/hình vị), do đó các phương ngữ đọc âm khác nhau vẫn hiểu chung một chữ."
+      },
+      {
+        id: 182, chapter: 6,
+        q: "Trong tiến trình phát triển chữ viết, sự chuyển biến từ hình vẽ sự vật trực quan sang chữ ghi ý diễn ra khi nào?",
+        options: [
+          "Khi hình vẽ được ước lệ hóa, đơn giản hóa nét viết và mở rộng để biểu thị các khái niệm trừu tượng, từ ngữ hoàn chỉnh thay vì chỉ vẽ lại sự vật cụ thể.",
+          "Khi con người phát minh ra bàn phím máy tính.",
+          "Khi hình vẽ chuyển ngay thành bảng chữ cái Latinh 26 chữ.",
+          "Khi loại bỏ hoàn toàn mối liên hệ giữa chữ và nghĩa."
+        ],
+        answer: 0,
+        explain: "Chữ tượng hình sơ khai chỉ vẽ được vật cụ thể; khi được ký hiệu hóa và kết hợp biểu thị ý niệm trừu tượng thì phát triển thành chữ ghi ý."
+      },
+      {
+        id: 183, chapter: 6,
+        q: "Vì sao người nói hai phương ngữ tiếng Trung phát âm rất khác nhau (như Bắc Kinh và Quảng Đông) vẫn có thể đọc hiểu chung một tờ báo viết bằng chữ Hán?",
+        options: [
+          "Vì chữ Hán thuộc loại chữ ghi ý: ký hiệu chữ gắn trực tiếp với ý nghĩa của từ/hình vị nên vượt qua được rào cản khác biệt về phát âm.",
+          "Vì chữ Hán ghi âm chính xác tuyệt đối theo phát âm từng địa phương.",
+          "Vì tất cả phương ngữ tiếng Trung đều phát âm giống hệt nhau.",
+          "Vì chữ Hán là chữ ghi âm tố giống tiếng Anh."
+        ],
+        answer: 0,
+        explain: "Đây là ưu điểm nổi bật nhất của chữ ghi ý: độc lập tương đối với biến đổi ngữ âm theo không gian (phương ngữ) và thời gian (lịch sử)."
+      },
+      {
+        id: 184, chapter: 6,
+        q: "Hạn chế thực tiễn lớn nhất của chữ ghi ý đối với việc học tập và phổ cập giáo dục đại trà là gì?",
+        options: [
+          "Số lượng ký tự quá ít nên hay bị trùng chữ.",
+          "Số lượng ký tự quá lớn (hàng nghìn đến hàng vạn chữ), khó học, khó nhớ mặt chữ và bất tiện cho việc đánh vần – tra cứu.",
+          "Không biểu thị được nghĩa của các danh từ cụ thể.",
+          "Chỉ dùng được để viết thơ chứ không viết được văn xuôi."
+        ],
+        answer: 1,
+        explain: "Người học phải ghi nhớ mặt chữ của từng từ/hình vị riêng biệt chứ không thể ghép vần từ vài chục chữ cái."
+      },
+      {
+        id: 185, chapter: 6,
+        q: "Hệ chữ viết nào dưới đây là ví dụ điển hình của CHỮ GHI ÂM TIẾT?",
+        options: [
+          "Chữ Hiragana và Katakana của Nhật Bản.",
+          "Bảng chữ cái tiếng Nga (Kirin).",
+          "Chữ Quốc ngữ tiếng Việt.",
+          "Chữ Hán cổ đại."
+        ],
+        answer: 0,
+        explain: "Mỗi chữ cái Hiragana hay Katakana (như か ka, き ki, く ku) ghi trọn một âm tiết hoàn chỉnh (trừ âm mũi cuối ん)."
+      },
+      {
+        id: 186, chapter: 6,
+        q: "Ưu điểm và hạn chế nổi bật của CHỮ GHI ÂM TIẾT (như chữ Kana của Nhật Bản) là gì?",
+        options: [
+          "Số lượng ký hiệu ít hơn chữ ghi ý nhiều (dễ học hơn chữ ghi ý), nhưng chỉ thuận lợi cho ngôn ngữ có cấu trúc âm tiết đơn giản, ít phù hợp với ngôn ngữ có quá nhiều âm tiết và tổ hợp phụ âm phức tạp.",
+          "Số lượng ký hiệu lên tới hàng chục nghìn chữ nên gần như không thể học được.",
+          "Hoàn toàn không gắn với âm thanh phát âm của ngôn ngữ.",
+          "Mỗi ký tự chỉ ghi một âm vị đơn lẻ tách rời."
+        ],
+        answer: 0,
+        explain: "Chữ ghi âm tiết dùng một ký hiệu cho cả một âm tiết: tiện cho ngôn ngữ ít mô hình âm tiết (như tiếng Nhật), nhưng sẽ cồng kềnh nếu ngôn ngữ có hàng nghìn/vạn âm tiết khác nhau."
+      },
+      {
+        id: 187, chapter: 6,
+        q: "Điểm khác biệt trực tiếp giữa CHỮ GHI ÂM TIẾT và CHỮ GHI ÂM TỐ là gì?",
+        options: [
+          "Chữ ghi âm tiết dùng một ký hiệu nguyên khối cho cả âm tiết; chữ ghi âm tố phân tách âm tiết thành các âm vị/âm tố nhỏ hơn (phụ âm, nguyên âm) và dùng chữ cái riêng cho từng âm tố để ghép lại.",
+          "Chữ ghi âm tiết là chữ ghi ý, còn chữ ghi âm tố là chữ tượng hình.",
+          "Chữ ghi âm tố cần hàng vạn ký tự, còn chữ ghi âm tiết chỉ cần 5 ký tự.",
+          "Chữ ghi âm tiết chỉ dùng ở châu Âu, chữ ghi âm tố chỉ dùng ở châu Á."
+        ],
+        answer: 0,
+        explain: "Chữ ghi âm tố đi sâu hơn một cấp độ phân tích âm thanh (đến từng âm vị/âm tố), nhờ đó số ký tự giảm xuống tối đa."
+      },
+      {
+        id: 188, chapter: 6,
+        q: "Ưu điểm vượt trội nhất của CHỮ GHI ÂM TỐ (như hệ chữ cái Latinh, Kirin) là gì?",
+        options: [
+          "Mỗi ký tự biểu đạt thẳng nghĩa của một câu văn hoàn chỉnh.",
+          "Số lượng chữ cái ít (chỉ khoảng 20–40 ký hiệu) nhưng có thể ghép lại linh hoạt để ghi chính xác mọi âm tiết từ đơn giản đến phức tạp, rất thuận tiện cho việc học tập và phổ cập.",
+          "Người nói các ngôn ngữ khác họ đều tự động hiểu nghĩa chữ viết mà không cần học.",
+          "Không bao giờ chịu ảnh hưởng bởi sự thay đổi ngữ âm qua thời gian."
+        ],
+        answer: 1,
+        explain: "Nhờ phân tách đến cấp độ âm tố/âm vị, hệ thống chữ ghi âm tố đạt tính kinh tế cực cao (ít ký tự nhất, năng lực biểu âm rộng nhất)."
+      },
+      {
+        id: 189, chapter: 6,
+        q: "Nhận định nào sau đây nêu đúng ưu điểm và hạn chế của chữ ghi ý so với chữ ghi âm?",
+        options: [
+          "Chữ ghi ý có số lượng ký hiệu rất ít nhưng khó truyền đạt nghĩa trừu tượng; chữ ghi âm có hàng nghìn ký hiệu khó nhớ.",
+          "Chữ ghi ý giúp vượt qua rào cản khác biệt phát âm giữa các phương ngữ hay thời đại (ưu điểm) nhưng số lượng ký hiệu quá lớn, khó học, khó nhớ (hạn chế); chữ ghi âm có số lượng ký hiệu ít, dễ học nhưng gắn với phát âm nên dễ xảy ra độ lệch giữa viết và đọc khi ngữ âm thay đổi.",
+          "Chữ ghi ý trực tiếp ghi lại từng âm vị trong âm tiết; chữ ghi âm không liên quan đến mặt âm thanh của ngôn ngữ.",
+          "Chữ ghi ý chỉ dùng trong khoa học tự nhiên; chữ ghi âm chỉ dùng trong văn học."
+        ],
+        answer: 1,
+        explain: "Chữ ghi ý gắn với nghĩa nên ít phụ thuộc vào phát âm vùng miền nhưng lượng chữ khổng lồ; chữ ghi âm dùng ít ký tự nên dễ phổ cập nhưng dễ lạc hậu so với biến đổi ngữ âm."
+      },
+      {
+        id: 190, chapter: 6,
+        q: "Tiêu chí bản chất nhất để phân biệt CHỮ GHI Ý và CHỮ GHI ÂM là gì?",
+        options: [
+          "Chữ ghi ý viết bằng bút lông; chữ ghi âm viết bằng bút máy.",
+          "Chữ ghi ý dùng ký hiệu biểu thị trực tiếp nội dung ngữ nghĩa (từ/hình vị); chữ ghi âm dùng ký hiệu ghi lại mặt âm thanh (âm tiết hoặc âm tố/âm vị) của ngôn ngữ.",
+          "Chữ ghi ý luôn viết từ phải sang trái; chữ ghi âm luôn viết từ trên xuống dưới.",
+          "Chữ ghi ý là chữ cổ đại đã tuyệt chủng; chữ ghi âm là chữ hiện đại."
+        ],
+        answer: 1,
+        explain: "Điểm phân biệt căn bản nằm ở đối tượng mà ký hiệu đại diện: đơn vị mang nghĩa (chữ ghi ý) hay đơn vị âm thanh (chữ ghi âm)."
+      },
+      {
+        id: 191, chapter: 6,
+        q: "Điểm thú vị khi phân tích chữ Hangul (chữ Triều Tiên/Hàn Quốc) dưới góc độ loại hình chữ viết là gì?",
+        options: [
+          "Tuy trình bày thành từng khối ô vuông theo âm tiết khi viết, nhưng từng nét thành phần bên trong mỗi khối lại đại diện cho từng phụ âm và nguyên âm (bản chất ghi âm tố ghép khối âm tiết).",
+          "Là hệ chữ ghi ý vay mượn hoàn toàn 100% nét chữ từ chữ Ai Cập cổ.",
+          "Không thể đánh vần được theo âm đầu và vần.",
+          "Là chữ viết không có nguyên âm."
+        ],
+        answer: 0,
+        explain: "Chữ Hangul kết hợp ưu điểm phân tích âm tố (rất ít ký hiệu cơ bản) với cách trình bày gọn thành khối âm tiết."
+      },
+      {
+        id: 192, chapter: 6,
+        q: "Phát biểu nào sau đây đúng về chữ Quốc ngữ tiếng Việt?",
+        options: [
+          "Chữ Quốc ngữ thuộc loại chữ ghi ý, mỗi tiếng là một ký hiệu nguyên khối không tách được.",
+          "Chữ Quốc ngữ là loại chữ ghi âm tiết thuần túy như chữ Kana của Nhật Bản.",
+          "Chữ Quốc ngữ dùng hệ thống chữ cái Latinh có thêm dấu phụ và dấu thanh, thuộc loại chữ ghi âm tố và được xây dựng trên nguyên tắc âm vị học.",
+          "Chữ Quốc ngữ không thể hiện thanh điệu của tiếng Việt trên mặt chữ."
+        ],
+        answer: 2,
+        explain: "Chữ Quốc ngữ là chữ ghi âm tố dựa trên bảng chữ cái Latinh (bổ sung dấu phụ cho ă, â, ê, ô, ơ, ư, đ và 5 dấu thanh), theo nguyên tắc âm vị học."
+      },
+      {
+        id: 193, chapter: 6,
+        q: "Nguyên tắc âm vị học lý tưởng trong việc xây dựng chữ ghi âm tố (như chữ Quốc ngữ) đòi hỏi điều gì?",
+        options: [
+          "Mỗi âm vị chỉ được ghi bằng một con chữ duy nhất, và ngược lại mỗi con chữ chỉ biểu thị một âm vị duy nhất (tương ứng 1–1).",
+          "Mỗi âm vị phải có ít nhất 5 cách viết khác nhau.",
+          "Chỉ ghi phụ âm, bỏ qua toàn bộ nguyên âm và thanh điệu.",
+          "Không cho phép dùng dấu phụ."
+        ],
+        answer: 0,
+        explain: "Chữ Quốc ngữ tuân theo nguyên tắc âm vị học ở mức độ rất cao (đọc – viết khá nhất quán), dù vẫn còn một số trường hợp lịch sử chưa tương ứng 1–1 tuyệt đối."
+      },
+      {
+        id: 194, chapter: 6,
+        q: "Bảng chữ cái chữ Quốc ngữ tiếng Việt hiện hành gồm bao nhiêu chữ cái chính thức và sử dụng mấy dấu thanh để ghi lại 6 thanh điệu?",
+        options: [
+          "26 chữ cái và 6 dấu thanh.",
+          "29 chữ cái (thêm ă, â, đ, ê, ô, ơ, ư; không có f, j, w, z) và 5 dấu thanh (thanh ngang không đánh dấu).",
+          "32 chữ cái và 4 dấu thanh.",
+          "24 chữ cái và 5 dấu thanh."
+        ],
+        answer: 1,
+        explain: "Chữ Quốc ngữ có 29 chữ cái chính thức (bổ sung 7 chữ cái có dấu phụ: ă, â, đ, ê, ô, ơ, ư) và 5 dấu thanh (huyền, sắc, hỏi, ngã, nặng) để biểu thị đủ 6 thanh điệu."
+      },
+      {
+        id: 195, chapter: 6,
+        q: "Trong bảng chữ cái tiếng Việt, nhóm 7 chữ cái nào được tạo ra bằng cách thêm dấu phụ lên chữ cái Latinh (không nhầm với dấu thanh)?",
+        options: [
+          "ă, â, đ, ê, ô, ơ, ư.",
+          "à, á, ả, ã, ạ, ê, ô.",
+          "f, j, w, z, ch, kh, nh.",
+          "c, k, q, g, gh, ng, ngh."
+        ],
+        answer: 0,
+        explain: "ă, â, đ, ê, ô, ơ, ư là 7 chữ cái độc lập có dấu phụ cấu tạo chữ; còn huyền, sắc, hỏi, ngã, nặng là 5 dấu thanh điệu."
+      },
+      {
+        id: 196, chapter: 6,
+        q: "Trong chữ Quốc ngữ tiếng Việt, nhóm tổ hợp chữ cái nào dưới đây thường dùng để ghi MỘT âm vị phụ âm đầu (chữ ghép)?",
+        options: [
+          "ch, gh, kh, ng, ngh, nh, ph, th, tr.",
+          "oa, oe, uy, uê, uơ.",
+          "ai, ao, au, ay, ây.",
+          "ă, â, ê, ô, ơ, ư."
+        ],
+        answer: 0,
+        explain: "Tiếng Việt dùng nhiều tổ hợp 2 hoặc 3 chữ cái (như ch, kh, nh, ph, th, tr, gh, ng, ngh...) để biểu thị một âm vị phụ âm đầu duy nhất."
+      },
+      {
+        id: 197, chapter: 6,
+        q: "Khi phân tích cách ghi âm của chữ Quốc ngữ, điểm cần lưu ý nào sau đây phản ánh đúng hiện tượng chưa tương ứng hoàn toàn 1–1 giữa chữ cái và âm vị?",
+        options: [
+          "Mọi âm vị trong tiếng Việt đều chỉ do một chữ cái duy nhất ghi lại và không có trường hợp dùng tổ hợp chữ cái.",
+          "Có hiện tượng một âm vị được ghi bằng nhiều con chữ tùy bối cảnh (như âm /k/ ghi bằng c, k, q; /ɣ/ ghi bằng g, gh; /ŋ/ ghi bằng ng, ngh) và có những âm vị được ghi bằng tổ hợp chữ cái (ch, kh, nh, ph, th, tr...).",
+          "Các tổ hợp gh và ngh ghi hai âm vị hoàn toàn khác với g và ng trong tiếng Việt chuẩn.",
+          "Chữ Quốc ngữ dùng chữ cái q đứng độc lập ở cuối âm tiết để ghi phụ âm cuối."
+        ],
+        answer: 1,
+        explain: "Chữ Quốc ngữ vẫn còn những bất đối xứng 1–1 cần lưu ý: một âm vị có thể ghi bằng 2–3 con chữ (c/k/q; g/gh; ng/ngh; i/y), một âm vị dùng tổ hợp chữ cái (nh, ch, th...), hoặc gi gộp âm đầu và nguyên âm i (trong gì, giữ)."
+      },
+      {
+        id: 198, chapter: 6,
+        q: "Theo quy tắc chính tả phân bố bổ sung của chữ Quốc ngữ tiếng Việt, các con chữ \"k\", \"gh\", \"ngh\" chỉ được dùng khi đứng trước những nguyên âm nào, và trường hợp nào một chữ cái ghi hai âm vị khác nhau?",
+        options: [
+          "k, gh, ngh đứng trước các nguyên âm hàng trước i, e, ê; và ví dụ chữ \"a\" vừa ghi âm dài /a/ (trong ta, tai) vừa ghi âm ngắn /ă/ (trong tay, cau) — hoặc \"gi\" trong \"gì\" gộp cả phụ âm đầu và nguyên âm /i/.",
+          "k, gh, ngh chỉ đứng trước u, ô, o; và chữ Quốc ngữ không bao giờ có hiện tượng một con chữ ghi hai âm vị.",
+          "k, gh, ngh luôn đứng ở cuối âm tiết làm âm cuối.",
+          "k, gh, ngh dùng tùy ý thay thế nhau trong mọi từ mà không có quy tắc."
+        ],
+        answer: 0,
+        explain: "Quy tắc chính tả tiếng Việt quy định k, gh, ngh đi trước i, e, ê (trước âm đệm /w/ thì /k/ viết là q -> qu); đồng thời chữ a trong ay, au ghi âm ngắn /ă/ khác với /a/ trong ai, ao."
+      },
+      {
+        id: 199, chapter: 6,
+        q: "Phân tích trường hợp chữ \"i\" và \"y\" trong chữ Quốc ngữ tiếng Việt, nhận định nào sau đây ĐÚNG?",
+        options: [
+          "Trong các âm tiết như 'kì/kỳ', 'lí/lý', 'i' và 'y' cùng ghi nguyên âm /i/; nhưng ở vị trí bán âm cuối hoặc kết hợp âm đệm (như 'tai' ≠ 'tay', 'ui' ≠ 'uy'), 'i' và 'y' tạo nên sự khác biệt âm vị học rõ rệt.",
+          "'i' và 'y' luôn luôn biểu thị hai nguyên âm khác nhau trong mọi vị trí.",
+          "'y' chỉ là phụ âm đầu trong tiếng Việt.",
+          "Tiếng Việt không bao giờ dùng chữ 'y' ở cuối âm tiết."
+        ],
+        answer: 0,
+        explain: "Ở vị trí nguyên âm chính đứng sau phụ âm đầu, i/y đôi khi song tồn ghi cùng /i/; nhưng cuối vần (tai – tay) hoặc sau âm đệm (túi – túy), chúng giúp phân biệt trường độ nguyên âm trước đó hoặc đánh dấu âm đệm /w/."
+      },
+      {
+        id: 200, chapter: 6,
+        q: "Trong các chữ viết sau của tiếng Việt: \"gì\", \"giữ\", \"giao\", điểm đặc biệt nào cần lưu ý khi phân tích quan hệ giữa chữ viết và âm vị ở chữ \"gi\"?",
+        options: [
+          "Ở chữ \"gì\", tổ hợp \"gi\" vừa ghi phụ âm đầu vừa gộp luôn nguyên âm chính /i/ (không viết \"gii\"); còn ở \"giữ, giao\" thì \"gi\" chỉ đóng vai trò ghi phụ âm đầu.",
+          "\"gi\" luôn ghi hai phụ âm đứng cạnh nhau ở cuối âm tiết.",
+          "\"gi\" trong mọi trường hợp đều đọc giống hệt âm /k/.",
+          "Chữ \"g\" trong \"gi\" là nguyên âm tròn môi."
+        ],
+        answer: 0,
+        explain: "Trong chữ Quốc ngữ có quy ước rút gọn chính tả khi phụ âm đầu \"gi\" kết hợp với nguyên âm \"i\": viết \"gì\" chứ không viết \"gii\" (tương tự \"giếng\" hay \"giữ\" tách rõ phần vần phía sau)."
+      }
+    ];
+
+    const LETTERS = ["A", "B", "C", "D"];
+    const STORAGE_KEY = "dl_ngon_ngu_hoc_quiz_v3";
+
+    const state = {
+      chapter: 0,
+      status: "all",
+      search: "",
+      instantMode: true,
+      shuffleOpts: false,
+      examSubmitted: false,
+      showAllAnswers: false,
+      order: QUESTIONS.map(q => q.id),
+      optOrders: {},
+      selections: {}
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const saved = JSON.parse(raw);
+          if (saved.selections) state.selections = saved.selections;
+          if (typeof saved.instantMode === "boolean") state.instantMode = saved.instantMode;
+          if (typeof saved.shuffleOpts === "boolean") state.shuffleOpts = saved.shuffleOpts;
+          if (Array.isArray(saved.order) && saved.order.length === QUESTIONS.length) {
+            state.order = saved.order;
+          }
+          if (saved.optOrders) state.optOrders = saved.optOrders;
+        }
+        const savedTheme = localStorage.getItem("dl_quiz_theme");
+        if (savedTheme === "dark" || (!savedTheme && window.matchMedia("(prefers-color-scheme: dark)").matches)) {
+          document.documentElement.classList.add("dark");
+        }
+      } catch (e) {}
+      ensureOptOrders();
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          selections: state.selections,
+          instantMode: state.instantMode,
+          shuffleOpts: state.shuffleOpts,
+          order: state.order,
+          optOrders: state.optOrders
+        }));
+      } catch (e) {}
+    }
+
+    function shuffleArray(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function ensureOptOrders() {
+      QUESTIONS.forEach(q => {
+        if (!state.optOrders[q.id] || !state.shuffleOpts) {
+          state.optOrders[q.id] = state.shuffleOpts ? shuffleArray([0, 1, 2, 3]) : [0, 1, 2, 3];
+        }
+      });
+    }
+
+    function getQuestionById(id) {
+      return QUESTIONS.find(q => q.id === id);
+    }
+
+    function isRevealed(qid) {
+      if (state.showAllAnswers) return true;
+      if (state.instantMode) return state.selections[qid] !== undefined;
+      return state.examSubmitted;
+    }
+
+    function getFilteredQuestions() {
+      const term = state.search.trim().toLowerCase();
+      return state.order
+        .map(getQuestionById)
+        .filter(q => {
+          if (state.chapter !== 0 && q.chapter !== state.chapter) return false;
+          const picked = state.selections[q.id];
+          if (state.status === "unanswered" && picked !== undefined) return false;
+          if (state.status === "wrong" && !(picked !== undefined && picked !== q.answer)) return false;
+          if (state.status === "correct" && picked !== q.answer) return false;
+          if (term) {
+            const hay = (q.q + " " + q.options.join(" ") + " " + q.explain).toLowerCase();
+            if (!hay.includes(term)) return false;
+          }
+          return true;
+        });
+    }
+
+    function updateStats() {
+      let done = 0, ok = 0, bad = 0;
+      QUESTIONS.forEach(q => {
+        const sel = state.selections[q.id];
+        if (sel !== undefined) {
+          done++;
+          if (sel === q.answer) ok++;
+          else bad++;
+        }
+      });
+
+      document.getElementById("brandSubtitle").textContent = `Ôn tập 6 chương • ${QUESTIONS.length} câu hỏi • Chọn là hiện đáp án đề xuất`;
+      document.getElementById("statDone").textContent = `${done}/${QUESTIONS.length}`;
+      document.getElementById("statOk").textContent = String(ok);
+      document.getElementById("statBad").textContent = String(bad);
+      document.getElementById("mobileScore").textContent = `${ok}/${QUESTIONS.length}`;
+      document.getElementById("openDrawerBtn").textContent = `📋 Bảng câu (${QUESTIONS.length})`;
+      document.getElementById("progressBar").style.width = `${(done / QUESTIONS.length) * 100}%`;
+
+      const banner = document.getElementById("examBanner");
+      if (!state.instantMode && !state.showAllAnswers) {
+        banner.style.display = "flex";
+        const textEl = document.getElementById("examBannerText");
+        const btnEl = document.getElementById("submitExamBtn");
+        if (state.examSubmitted) {
+          textEl.textContent = `Đã chấm điểm: Đúng ${ok}/${QUESTIONS.length} câu (${Math.round((ok / QUESTIONS.length) * 100)}%).`;
+          btnEl.textContent = "Ẩn kết quả & làm tiếp";
+        } else {
+          textEl.textContent = `Chế độ thi thử (đã chọn ${done}/${QUESTIONS.length} câu): Bấm "Chấm điểm" để xem đáp án đề xuất.`;
+          btnEl.textContent = "Chấm điểm ngay";
+        }
+      } else {
+        banner.style.display = "none";
+      }
+    }
+
+    function renderChapterTabs() {
+      const wrap = document.getElementById("chapterTabs");
+      wrap.innerHTML = "";
+      CHAPTERS.forEach(ch => {
+        const count = ch.id === 0 ? QUESTIONS.length : QUESTIONS.filter(q => q.chapter === ch.id).length;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "chip" + (state.chapter === ch.id ? " active" : "");
+        btn.textContent = `${ch.name} (${count})`;
+        btn.addEventListener("click", () => {
+          state.chapter = ch.id;
+          renderChapterTabs();
+          renderQuestions();
+        });
+        wrap.appendChild(btn);
+      });
+    }
+
+    function jumpToQuestion(q) {
+      if (state.chapter !== 0 && state.chapter !== q.chapter) {
+        state.chapter = 0;
+        renderChapterTabs();
+      }
+      if (state.status !== "all") {
+        state.status = "all";
+        document.getElementById("statusFilter").value = "all";
+      }
+      if (state.search) {
+        state.search = "";
+        document.getElementById("searchInput").value = "";
+      }
+      renderQuestions();
+      closeDrawer();
+      const card = document.getElementById(`q-card-${q.id}`);
+      if (card) card.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    function jumpToNextUnanswered() {
+      const scope = getFilteredQuestions();
+      let target = scope.find(q => state.selections[q.id] === undefined);
+      if (!target) {
+        target = state.order.map(getQuestionById).find(q => state.selections[q.id] === undefined);
+        if (target) {
+          jumpToQuestion(target);
+          return;
+        }
+      }
+      if (target) {
+        closeDrawer();
+        const card = document.getElementById(`q-card-${target.id}`);
+        if (card) card.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    }
+
+    function renderNavGrid() {
+      const grid = document.getElementById("navGrid");
+      grid.innerHTML = "";
+      state.order.forEach(qid => {
+        const q = getQuestionById(qid);
+        const sel = state.selections[qid];
+        const revealed = isRevealed(qid);
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "nav-item";
+        btn.textContent = String(q.id);
+        btn.title = `Câu ${q.id} (Chương ${q.chapter})`;
+
+        if (sel !== undefined) {
+          if (revealed) {
+            btn.classList.add(sel === q.answer ? "ok" : "bad");
+          } else {
+            btn.classList.add("picked");
+          }
+        }
+
+        btn.addEventListener("click", () => jumpToQuestion(q));
+        grid.appendChild(btn);
+      });
+    }
+
+    function renderQuestions() {
+      const list = document.getElementById("questionsList");
+      const filtered = getFilteredQuestions();
+      list.innerHTML = "";
+
+      if (filtered.length === 0) {
+        const empty = document.createElement("div");
+        empty.className = "empty-state";
+        empty.textContent = "Không tìm thấy câu hỏi nào phù hợp với bộ lọc hiện tại.";
+        list.appendChild(empty);
+        updateStats();
+        renderNavGrid();
+        return;
+      }
+
+      filtered.forEach(q => {
+        const sel = state.selections[q.id];
+        const revealed = isRevealed(q.id);
+        const optOrder = state.optOrders[q.id] || [0, 1, 2, 3];
+        const correctDispIdx = optOrder.indexOf(q.answer);
+        const correctLetter = LETTERS[correctDispIdx];
+
+        const card = document.createElement("article");
+        card.id = `q-card-${q.id}`;
+        card.className = "q-card";
+        if (revealed && sel !== undefined) {
+          card.classList.add(sel === q.answer ? "answered-ok" : "answered-bad");
+        }
+
+        const meta = document.createElement("div");
+        meta.className = "q-meta";
+        const badgeGroup = document.createElement("div");
+        badgeGroup.className = "q-badge-group";
+
+        const numBadge = document.createElement("span");
+        numBadge.className = "q-num";
+        numBadge.textContent = `Câu ${q.id}`;
+
+        const chBadge = document.createElement("span");
+        chBadge.className = "q-chapter";
+        chBadge.textContent = `Chương ${q.chapter}`;
+
+        badgeGroup.appendChild(numBadge);
+        badgeGroup.appendChild(chBadge);
+        meta.appendChild(badgeGroup);
+
+        if (revealed && sel !== undefined) {
+          const st = document.createElement("span");
+          st.className = "q-status " + (sel === q.answer ? "ok" : "bad");
+          st.textContent = sel === q.answer ? "✓ Chính xác" : "✕ Chưa đúng";
+          meta.appendChild(st);
+        }
+
+        card.appendChild(meta);
+
+        const title = document.createElement("p");
+        title.className = "q-title";
+        title.textContent = q.q;
+        card.appendChild(title);
+
+        const optsWrap = document.createElement("div");
+        optsWrap.className = "options-grid";
+
+        optOrder.forEach((origIdx, dispIdx) => {
+          const optBtn = document.createElement("button");
+          optBtn.type = "button";
+          optBtn.className = "opt-btn";
+
+          const isPicked = sel === origIdx;
+          const isTrue = origIdx === q.answer;
+
+          if (revealed) {
+            if (isTrue) {
+              optBtn.classList.add("is-correct");
+            } else if (isPicked && !isTrue) {
+              optBtn.classList.add("is-wrong");
+            }
+          } else if (isPicked) {
+            optBtn.classList.add("selected-neutral");
+          }
+
+          if (state.instantMode && sel !== undefined) {
+            optBtn.disabled = true;
+          } else if (!state.instantMode && state.examSubmitted) {
+            optBtn.disabled = true;
+          }
+
+          const letterSpan = document.createElement("span");
+          letterSpan.className = "opt-letter";
+          letterSpan.textContent = LETTERS[dispIdx];
+
+          const contentDiv = document.createElement("div");
+          contentDiv.className = "opt-content";
+
+          const textDiv = document.createElement("div");
+          textDiv.textContent = q.options[origIdx];
+          contentDiv.appendChild(textDiv);
+
+          if (revealed && isTrue) {
+            const tag = document.createElement("span");
+            tag.className = "opt-tag";
+            tag.textContent = "Đáp án đề xuất";
+            contentDiv.appendChild(tag);
+          } else if (revealed && isPicked && !isTrue) {
+            const tag = document.createElement("span");
+            tag.className = "opt-tag";
+            tag.textContent = "Bạn đã chọn";
+            contentDiv.appendChild(tag);
+          }
+
+          optBtn.appendChild(letterSpan);
+          optBtn.appendChild(contentDiv);
+
+          optBtn.addEventListener("click", () => {
+            state.selections[q.id] = origIdx;
+            saveState();
+            renderQuestions();
+          });
+
+          optsWrap.appendChild(optBtn);
+        });
+
+        card.appendChild(optsWrap);
+
+        if (revealed) {
+          const exp = document.createElement("div");
+          exp.className = "explain-box";
+          if (sel !== undefined) {
+            exp.classList.add(sel === q.answer ? "ok" : "bad");
+          }
+
+          const head = document.createElement("div");
+          head.className = "explain-head";
+          const recSpan = document.createElement("span");
+          recSpan.className = "rec";
+          recSpan.textContent = `Đáp án đề xuất: ${correctLetter}`;
+          head.appendChild(recSpan);
+
+          if (sel !== undefined && sel !== q.answer) {
+            const pickedDisp = LETTERS[optOrder.indexOf(sel)];
+            const note = document.createElement("span");
+            note.style.color = "var(--error)";
+            note.textContent = `Bạn chọn: ${pickedDisp}`;
+            head.appendChild(note);
+          }
+
+          const body = document.createElement("div");
+          body.textContent = q.explain;
+
+          exp.appendChild(head);
+          exp.appendChild(body);
+          card.appendChild(exp);
+        }
+
+        if (sel !== undefined) {
+          const footer = document.createElement("div");
+          footer.className = "q-footer";
+          const retryBtn = document.createElement("button");
+          retryBtn.type = "button";
+          retryBtn.className = "btn-ghost-sm";
+          retryBtn.textContent = "↺ Chọn lại câu này";
+          retryBtn.addEventListener("click", () => {
+            delete state.selections[q.id];
+            saveState();
+            renderQuestions();
+          });
+          footer.appendChild(retryBtn);
+          card.appendChild(footer);
+        }
+
+        list.appendChild(card);
+      });
+
+      updateStats();
+      renderNavGrid();
+    }
+
+    const sidebar = document.getElementById("sidebar");
+    const backdrop = document.getElementById("backdrop");
+
+    function openDrawer() {
+      sidebar.classList.add("open");
+      backdrop.classList.add("open");
+    }
+
+    function closeDrawer() {
+      sidebar.classList.remove("open");
+      backdrop.classList.remove("open");
+    }
+
+    document.getElementById("openDrawerBtn").addEventListener("click", openDrawer);
+    document.getElementById("closeDrawerBtn").addEventListener("click", closeDrawer);
+    backdrop.addEventListener("click", closeDrawer);
+    document.getElementById("nextUnansweredBtn").addEventListener("click", jumpToNextUnanswered);
+    document.getElementById("mobileNextBtn").addEventListener("click", jumpToNextUnanswered);
+
+    document.getElementById("searchInput").addEventListener("input", e => {
+      state.search = e.target.value;
+      renderQuestions();
+    });
+
+    document.getElementById("statusFilter").addEventListener("change", e => {
+      state.status = e.target.value;
+      renderQuestions();
+    });
+
+    document.getElementById("instantMode").addEventListener("change", e => {
+      state.instantMode = e.target.checked;
+      if (state.instantMode) state.examSubmitted = false;
+      saveState();
+      renderQuestions();
+    });
+
+    document.getElementById("shuffleOpts").addEventListener("change", e => {
+      state.shuffleOpts = e.target.checked;
+      QUESTIONS.forEach(q => {
+        state.optOrders[q.id] = state.shuffleOpts ? shuffleArray([0, 1, 2, 3]) : [0, 1, 2, 3];
+      });
+      saveState();
+      renderQuestions();
+    });
+
+    document.getElementById("shuffleQBtn").addEventListener("click", () => {
+      const btn = document.getElementById("shuffleQBtn");
+      if (btn.dataset.shuffled === "1") {
+        state.order = QUESTIONS.map(q => q.id);
+        btn.dataset.shuffled = "0";
+        btn.textContent = "🔀 Trộn câu hỏi";
+      } else {
+        state.order = shuffleArray(QUESTIONS.map(q => q.id));
+        btn.dataset.shuffled = "1";
+        btn.textContent = "🔢 Theo thứ tự gốc";
+      }
+      saveState();
+      renderQuestions();
+    });
+
+    document.getElementById("resetBtn").addEventListener("click", () => {
+      state.selections = {};
+      state.examSubmitted = false;
+      state.showAllAnswers = false;
+      document.getElementById("showAllAnswersBtn").textContent = "👁️ Hiện toàn bộ đáp án đề xuất";
+      saveState();
+      renderQuestions();
+    });
+
+    document.getElementById("submitExamBtn").addEventListener("click", () => {
+      state.examSubmitted = !state.examSubmitted;
+      renderQuestions();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    document.getElementById("showAllAnswersBtn").addEventListener("click", () => {
+      state.showAllAnswers = !state.showAllAnswers;
+      document.getElementById("showAllAnswersBtn").textContent = state.showAllAnswers
+        ? "🙈 Ẩn bớt đáp án chưa chọn"
+        : "👁️ Hiện toàn bộ đáp án đề xuất";
+      renderQuestions();
+      closeDrawer();
+    });
+
+    document.getElementById("scrollTopBtn").addEventListener("click", () => {
+      closeDrawer();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    function syncThemeBtn() {
+      const isDark = document.documentElement.classList.contains("dark");
+      document.getElementById("themeBtn").textContent = isDark ? "☀️ Sáng" : "🌙 Tối";
+    }
+
+    document.getElementById("themeBtn").addEventListener("click", () => {
+      document.documentElement.classList.toggle("dark");
+      const isDark = document.documentElement.classList.contains("dark");
+      try { localStorage.setItem("dl_quiz_theme", isDark ? "dark" : "light"); } catch (e) {}
+      syncThemeBtn();
+    });
+
+    loadState();
+    document.getElementById("instantMode").checked = state.instantMode;
+    document.getElementById("shuffleOpts").checked = state.shuffleOpts;
+    syncThemeBtn();
+    renderChapterTabs();
+    renderQuestions();
+  </script>
+</body>
+</html>
